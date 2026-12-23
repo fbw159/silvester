@@ -1,5 +1,5 @@
 // Cloudflare Worker „silvester“ – Speicher für https://fbw159.github.io/silvester/
-// Merkt sich, wer was mitbringt, wer vegetarisch isst und was schon eingekauft ist.
+// Merkt sich, wer was mitbringt, wer vegetarisch oder vegan isst und was schon eingekauft ist.
 // Alles liegt in einem Durable Object (SQLite, kostenloser Plan). Es nimmt eine Änderung
 // nach der anderen an, gleichzeitiges Eintragen überschreibt sich also nicht.
 //
@@ -33,7 +33,8 @@ export class Liste extends DurableObject {
     const e = d.eintraege[name] || { bringt: [], extra: "", veg: false };
     if (bringt !== undefined) e.bringt = bringt;
     if (extra !== undefined) e.extra = extra;
-    if (veg !== undefined) e.veg = veg;
+    // true kommt von älteren, noch offenen Seiten: „vegan“ nicht überschreiben
+    if (veg !== undefined) e.veg = veg === true ? e.veg || "vegetarisch" : veg;
     d.eintraege[name] = e;
     return this.schreiben(d);
   }
@@ -71,7 +72,7 @@ function pruefen(pfad, b) {
       p.bringt = [...new Set(b.bringt)];
     }
     if (b.extra !== undefined) p.extra = text(b.extra, 160);
-    if (b.veg !== undefined) p.veg = b.veg === true;
+    if (b.veg !== undefined) p.veg = ["vegetarisch", "vegan"].includes(b.veg) ? b.veg : b.veg === true;
     return p;
   }
   if (pfad === "/einkauf") {
