@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Silvester im Kleingarten</title>
+<meta name="description" content="Donnerstag, 31.12., gerne schon ab 16 Uhr. Trag ein, was du mitbringst.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17254A">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Silvester im Kleingarten">
+<meta property="og:description" content="Donnerstag, 31.12., gerne schon ab 16 Uhr. Trag ein, was du mitbringst.">
+<meta property="og:url" content="https://fbw159.github.io/silvester/">
+<meta property="og:image" content="https://fbw159.github.io/silvester/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317254A'/%3E%3Cpath d='M12 5h8v5h-8z' fill='%238E97C4'/%3E%3Cpath d='M16 28c-5 0-8-4-8-8.500C8 15 11 13 12 10h8c1 3 4 5 4 9.500C24 24 21 28 16 28z' fill='%23FFC94D'/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Caprasimo";src:url("schrift/caprasimo.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url("schrift/jost.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --nacht:#17254A; --schnee:#F3F7FA; --tinte:#1A2340; --leise:#55607F; --linie:#CFD9E5;
+  --lampe:#FFC94D; --lampe-hell:#FFEDBE; --gruen:#2A6E48; --rot:#A82722;
+  --zier:"Caprasimo",Georgia,serif; --text:"Jost","Century Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--schnee);color:var(--tinte);font:400 1.0625rem/1.5 var(--text)}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #2F62C9;outline-offset:2px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Garten */
+.garten{position:relative;height:clamp(400px,106vw,446px);overflow:hidden;background:var(--nacht)}
+.szene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.titel{position:relative;padding:max(26px,env(safe-area-inset-top)) 16px 0;text-align:center;color:#FFF3D6;font-family:var(--zier)}
+.titel h1{font-weight:400;font-size:clamp(2.45rem,10.6vw,4.1rem);line-height:1.02;text-wrap:balance}
+.titel p{margin-top:.45rem;font-size:clamp(1.2rem,5vw,1.6rem);line-height:1.2}
+.funke{stroke:#FFE9A8;stroke-width:2;stroke-linecap:round}
+.lampe .glas{fill:#59618F;transition:fill .5s}
+.lampe .schein{fill:var(--lampe);opacity:0;transition:opacity .7s}
+.lampe.an .glas{fill:#FFD35F}
+.lampe.an .schein{opacity:.34}
+@media (prefers-reduced-motion:no-preference){
+  .funke{animation:funkeln .5s steps(1) infinite}
+  .f1{animation-delay:-.25s}
+  @keyframes funkeln{0%{opacity:1}50%{opacity:.25}}
+}
+
+/* Aufbau */
+main{max-width:1080px;margin:0 auto;padding:14px 16px max(56px,env(safe-area-inset-bottom))}
+.infos{display:grid;gap:14px}
+.infos dt{font-family:var(--zier);font-size:1.2rem;line-height:1.3}
+.infos dd{max-width:34em}
+h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);line-height:1.1}
+.liste,.einkauf{margin-top:44px}
+.liste>p{margin-top:.5rem;max-width:36em}
+.liste>.fehlt{margin-top:16px;padding:12px 14px;border-radius:4px;background:var(--lampe-hell)}
+.fehlt b{font-weight:600}
+.meldung{margin-top:18px;padding:14px;border:2px solid var(--rot);border-radius:4px;background:#fff}
+.meldung button{margin-top:10px}
+[hidden]{display:none!important}
+
+/* Namen */
+.spalte{display:flex;justify-content:flex-end;margin-top:18px;padding-bottom:4px;font-size:.9375rem;color:var(--leise)}
+.spalte span{width:92px;text-align:center}
+.leute{border-top:2px solid var(--tinte)}
+.leute>li{border-bottom:1px solid var(--linie)}
+.zeile{display:grid;grid-template-columns:1fr 92px;align-items:stretch}
+.wer{display:grid;grid-template-columns:24px 1fr auto;column-gap:10px;align-items:center;width:100%;min-height:62px;padding:9px 0;border:0;background:none;text-align:left}
+.wer svg{width:20px;height:30px;display:block}
+.wer .glas{fill:#D6DEE9;stroke:#8792AE;stroke-width:1.4}
+.wer .sockel{fill:#8792AE}
+.an>.zeile .glas{fill:var(--lampe);stroke:#B98412}
+.name{display:block;font-weight:600;font-size:1.1875rem;line-height:1.25;overflow-wrap:anywhere}
+.bringt{display:block;line-height:1.35;overflow-wrap:anywhere}
+.tun{padding:5px 0;color:#234FA8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-size:1rem}
+.wer:hover .tun{text-decoration-thickness:2px}
+.veg{display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.veg input,.zettel input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2px solid #7683A3;border-radius:6px;background:#fff center/20px no-repeat;cursor:pointer}
+.veg input:checked,.zettel input:checked{border-color:var(--gruen);background-color:var(--gruen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.500l4 4L16 6'/%3E%3C/svg%3E")}
+
+/* Eintragen */
+.maske{padding:4px 0 20px}
+.maske fieldset{min-width:0;margin:0;padding:0;border:0}
+.maske legend,.maske label.frei{display:block;padding:0;font-weight:500}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.wahl button{min-height:44px;padding:6px 14px;border:2px solid var(--tinte);border-radius:22px;background:#fff;line-height:1.2;text-align:left}
+.wahl button small{display:block;font-size:.875rem;color:var(--leise)}
+.wahl button[aria-pressed=true]{background:var(--lampe)}
+.wahl button[aria-pressed=true] small{color:var(--tinte)}
+.maske input[type=text]{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--tinte);border-radius:4px;background:#fff}
+.maske input::placeholder{color:#69748F;opacity:1}
+.knoepfe{display:flex;gap:8px;margin-top:14px}
+.haupt{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--nacht);color:#fff;font-weight:600}
+.haupt:hover{background:#24386C}
+.haupt:disabled{opacity:.6;cursor:default}
+.neben{min-height:48px;padding:0 14px;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.panne{margin-top:10px;color:var(--rot);font-weight:500}
+
+/* Einkaufsliste */
+.einkauf{padding:22px 18px 20px;background:#fff;border:1px solid var(--linie);border-top:8px solid var(--gruen)}
+.einkauf p{margin-top:.5rem}
+.zettel{margin-top:12px}
+.zettel label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:46px;padding:7px 0;border-bottom:1px solid var(--linie);line-height:1.3;cursor:pointer}
+.zettel b{font-weight:600}
+.zettel small{display:block;font-size:.9375rem;color:var(--leise)}
+.zettel input:checked+span{color:var(--leise);text-decoration:line-through}
+.zettel input:checked+span b{font-weight:400}
+#hinweis{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:30rem;margin:0 auto;padding:12px 16px;border-radius:4px;background:var(--tinte);color:#fff}
+
+@media (min-width:720px){
+  main{padding-left:28px;padding-right:28px}
+  .infos{grid-template-columns:1.1fr 1.25fr 1fr;gap:32px}
+}
+@media (min-width:1700px){.garten{height:28vw}}
+@media (min-width:960px){
+  .spalten{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:start}
+}
+</style>
+</head>
+<body>
+<header class="garten">
+<svg class="szene" viewBox="0 0 1600 456" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<rect width="1600" height="456" fill="#17254A"/>
+<g fill="#FFF3D6"><circle cx="35" cy="132" r="1.3"/><circle cx="1574" cy="112" r="1.3"/><circle cx="1410" cy="23" r="1.3"/><circle cx="240" cy="149" r="1.3"/><circle cx="1467" cy="205" r="1.3"/><circle cx="311" cy="201" r="1.3"/><circle cx="1366" cy="27" r="1.3"/><circle cx="483" cy="149" r="2.1"/><circle cx="854" cy="64" r="2.1"/><circle cx="200" cy="42" r="1.3"/><circle cx="1587" cy="115" r="1.6"/><circle cx="416" cy="64" r="1.6"/><circle cx="1232" cy="75" r="1.3"/><circle cx="1492" cy="67" r="1.6"/><circle cx="1207" cy="181" r="2.1"/><circle cx="132" cy="25" r="1.3"/><circle cx="738" cy="46" r="1.3"/><circle cx="312" cy="226" r="1.6"/><circle cx="72" cy="34" r="2.1"/><circle cx="1097" cy="124" r="2.1"/><circle cx="457" cy="65" r="1.6"/><circle cx="1504" cy="106" r="1.3"/><circle cx="458" cy="135" r="1.3"/><circle cx="549" cy="98" r="1.6"/><circle cx="1334" cy="178" r="1.6"/><circle cx="446" cy="203" r="1.3"/><circle cx="637" cy="57" r="2.1"/><circle cx="1287" cy="151" r="2.1"/><circle cx="614" cy="35" r="1.3"/><circle cx="404" cy="19" r="2.1"/><circle cx="205" cy="183" r="1.6"/><circle cx="593" cy="90" r="2.1"/><circle cx="413" cy="41" r="1.6"/><circle cx="424" cy="216" r="1.6"/><circle cx="109" cy="155" r="2.1"/><circle cx="251" cy="80" r="1.3"/><circle cx="1314" cy="42" r="1.3"/><circle cx="421" cy="97" r="1.3"/><circle cx="1471" cy="230" r="1.3"/></g>
+<circle cx="800" cy="420" r="345" fill="#25315F"/>
+<circle cx="800" cy="420" r="275" fill="#47396F"/>
+<circle cx="800" cy="420" r="208" fill="#8B4468"/>
+<circle cx="800" cy="420" r="146" fill="#DB6B52"/>
+<circle cx="800" cy="420" r="88" fill="#F7B74A"/>
+<circle cx="800" cy="420" r="42" fill="#FFE08A"/>
+<g fill="#211B40">
+<path d="M60 412V368L53 368L106.0 338L159 368H152V412Z"/>
+<path d="M193 412V366H199V412Z"/><circle cx="196" cy="351.7" r="26"/><circle cx="176.5" cy="366" r="16.12"/><circle cx="216.8" cy="364" r="15.079999999999998"/>
+<path d="M262 412V374L255 374L297.0 350L339 374H332V412Z"/>
+<path d="M385 412V372H391V412Z"/><circle cx="388" cy="361.0" r="20"/><circle cx="373.0" cy="372" r="12.4"/><circle cx="404.0" cy="370" r="11.6"/>
+<path d="M436 412V364L429 364L488.0 332L547 364H540V412Z"/>
+<path d="M572 412V360H578V412Z"/><circle cx="575" cy="346.8" r="24"/><circle cx="557.0" cy="360" r="14.879999999999999"/><circle cx="594.2" cy="358" r="13.919999999999998"/>
+<path d="M1062 412V368L1055 368L1104.0 340L1153 368H1146V412Z"/>
+<path d="M1183 412V362H1189V412Z"/><circle cx="1186" cy="346.6" r="28"/><circle cx="1165.0" cy="362" r="17.36"/><circle cx="1208.4" cy="360" r="16.24"/>
+<path d="M1246 412V366L1239 366L1301.0 334L1363 366H1356V412Z"/>
+<path d="M1399 412V370H1405V412Z"/><circle cx="1402" cy="357.9" r="22"/><circle cx="1385.5" cy="370" r="13.64"/><circle cx="1419.6" cy="368" r="12.76"/>
+<path d="M1452 412V372L1445 372L1492.0 346L1539 372H1532V412Z"/>
+</g>
+<g fill="#F7B74A"><rect x="100" y="352" width="12" height="10"/><rect x="482" y="347" width="12" height="11"/><rect x="1098" y="353" width="12" height="10"/><rect x="1295" y="349" width="12" height="11"/></g>
+<path d="M-20 412L5 366M5 412L-20 366M-3 412L22 366M22 412L-3 366M14 412L39 366M39 412L14 366M31 412L56 366M56 412L31 366M48 412L73 366M73 412L48 366M65 412L90 366M90 412L65 366M82 412L107 366M107 412L82 366M99 412L124 366M124 412L99 366M116 412L141 366M141 412L116 366M133 412L158 366M158 412L133 366M150 412L175 366M175 412L150 366M167 412L192 366M192 412L167 366M184 412L209 366M209 412L184 366M201 412L226 366M226 412L201 366M218 412L243 366M243 412L218 366M235 412L260 366M260 412L235 366M252 412L277 366M277 412L252 366M269 412L294 366M294 412L269 366M286 412L311 366M311 412L286 366M303 412L328 366M328 412L303 366M320 412L345 366M345 412L320 366M337 412L362 366M362 412L337 366M354 412L379 366M379 412L354 366M371 412L396 366M396 412L371 366M388 412L413 366M413 412L388 366M405 412L430 366M430 412L405 366M422 412L447 366M447 412L422 366M439 412L464 366M464 412L439 366M456 412L481 366M481 412L456 366M473 412L498 366M498 412L473 366M490 412L515 366M515 412L490 366M507 412L532 366M532 412L507 366M524 412L549 366M549 412L524 366M541 412L566 366M566 412L541 366M558 412L583 366M583 412L558 366M575 412L600 366M600 412L575 366M592 412L617 366M617 412L592 366M609 412L634 366M634 412L609 366M626 412L651 366M651 412L626 366M643 412L668 366M668 412L643 366M660 412L685 366M685 412L660 366M677 412L702 366M702 412L677 366M694 412L719 366M719 412L694 366M711 412L736 366M736 412L711 366M728 412L753 366M753 412L728 366M745 412L770 366M770 412L745 366M762 412L787 366M787 412L762 366M779 412L804 366M804 412L779 366M796 412L821 366M821 412L796 366M813 412L838 366M838 412L813 366M830 412L855 366M855 412L830 366M847 412L872 366M872 412L847 366M984 412L1009 366M1009 412L984 366M1001 412L1026 366M1026 412L1001 366M1018 412L1043 366M1043 412L1018 366M1035 412L1060 366M1060 412L1035 366M1052 412L1077 366M1077 412L1052 366M1069 412L1094 366M1094 412L1069 366M1086 412L1111 366M1111 412L1086 366M1103 412L1128 366M1128 412L1103 366M1120 412L1145 366M1145 412L1120 366M1137 412L1162 366M1162 412L1137 366M1154 412L1179 366M1179 412L1154 366M1171 412L1196 366M1196 412L1171 366M1188 412L1213 366M1213 412L1188 366M1205 412L1230 366M1230 412L1205 366M1222 412L1247 366M1247 412L1222 366M1239 412L1264 366M1264 412L1239 366M1256 412L1281 366M1281 412L1256 366M1273 412L1298 366M1298 412L1273 366M1290 412L1315 366M1315 412L1290 366M1307 412L1332 366M1332 412L1307 366M1324 412L1349 366M1349 412L1324 366M1341 412L1366 366M1366 412L1341 366M1358 412L1383 366M1383 412L1358 366M1375 412L1400 366M1400 412L1375 366M1392 412L1417 366M1417 412L1392 366M1409 412L1434 366M1434 412L1409 366M1426 412L1451 366M1451 412L1426 366M1443 412L1468 366M1468 412L1443 366M1460 412L1485 366M1485 412L1460 366M1477 412L1502 366M1502 412L1477 366M1494 412L1519 366M1519 412L1494 366M1511 412L1536 366M1536 412L1511 366M1528 412L1553 366M1553 412L1528 366M1545 412L1570 366M1570 412L1545 366M1562 412L1587 366M1587 412L1562 366M1579 412L1604 366M1604 412L1579 366M1596 412L1621 366M1621 412L1596 366" stroke="#211B40" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+<path d="M-10 377H862M-10 400H862M976 377H1610M976 400H1610" stroke="#211B40" stroke-width="4" fill="none"/>
+<g stroke="#211B40" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M622 414C626 370 618 340 626 300" stroke-width="13"/><path d="M625 330C612 312 600 304 588 284" stroke-width="7"/><path d="M626 304C630 284 640 270 640 248" stroke-width="7"/><path d="M625 306C618 286 612 272 614 246" stroke-width="6"/><path d="M600 300C590 298 582 298 572 304M607 308C604 296 604 288 600 274M638 266C646 258 652 254 662 250M633 284C644 280 650 278 656 270M614 266C606 256 602 250 596 246M640 254C638 244 636 238 630 230M614 252C616 242 620 236 622 230" stroke-width="3.6"/></g>
+<path d="M856 412V322L916 274L976 322V412Z" fill="#2F6B57"/>
+<path d="M868 412V318M880 412V308M892 412V298M904 412V288M916 412V280M928 412V288M940 412V298M952 412V308M964 412V318" stroke="#275C4A" stroke-width="1.6"/>
+<path d="M836 332L916 266L996 332" stroke="#1B4436" stroke-width="9" fill="none" stroke-linejoin="round"/>
+<path d="M834 325C838 318 846 314 852 309C872 292 894 274 910 261C914 257 919 257 923 261C941 276 960 291 980 308C986 313 994 318 998 325C1000 331 992 333 987 329C964 311 941 291 916 271C892 291 868 311 845 329C840 333 832 331 834 325Z" fill="#F3F7FA"/>
+<rect x="870" y="336" width="42" height="36" fill="#F3F7FA"/><rect x="874" y="340" width="34" height="28" fill="#FFD56B"/><path d="M891 340V368M874 354H908" stroke="#F3F7FA" stroke-width="3"/><rect x="867" y="371" width="48" height="5" rx="1" fill="#F3F7FA"/>
+<rect x="928" y="344" width="34" height="68" fill="#F3E2BF"/><path d="M945 372C938 366 936 363 936 359.500C936 356.500 938.200 354.500 940.800 354.500C942.600 354.500 944.200 355.500 945 357C945.800 355.500 947.400 354.500 949.200 354.500C951.800 354.500 954 356.500 954 359.500C954 363 952 366 945 372Z" fill="#B92B27"/><circle cx="956" cy="384" r="2.200" fill="#1B4436"/>
+<path d="M0 414C120 404 240 412 360 409C470 406 560 416 660 411C760 406 850 414 950 410C1070 405 1180 415 1300 409C1410 404 1510 412 1600 408V456H0Z" fill="#F3F7FA"/>
+<ellipse cx="808" cy="425" rx="42" ry="5" fill="#D9E3EC"/>
+<path d="M808 322L776 424M808 322L841 424M808 322L815 420" stroke="#2A2145" stroke-width="4.500" stroke-linecap="round"/><path d="M808 324V362" stroke="#2A2145" stroke-width="2"/>
+<g><path d="M796 423C789 414 797 409 797 399C805 404 805 409 808 404C811 398 809 394 811 389C819 397 818 404 821 408C824 413 825 418 820 423Z" fill="#F0702F"/><path d="M802 423C799 417 804 414 805 408C810 412 814 414 813 423Z" fill="#FFD56B"/><path d="M790 425L828 420M790 420L828 425" stroke="#5B3A2E" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M783 366H833V376C833 392 823 400 808 400C793 400 783 392 783 376Z" fill="#2A2145"/><ellipse cx="808" cy="366" rx="25" ry="6" fill="#2A2145"/><ellipse cx="808" cy="366" rx="20.500" ry="4" fill="#C4362B"/><path d="M783 368C786 350 830 350 833 368" stroke="#2A2145" stroke-width="2.400" fill="none"/>
+<g transform="translate(707 428) scale(.86) translate(-707 -428)">
+<ellipse cx="707" cy="428" rx="40" ry="5" fill="#D9E3EC"/>
+<path d="M690 372C678 380 672 390 671 399" stroke="#2C5F96" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="671" cy="402" r="7" fill="#F3E2BF"/>
+<path d="M682 419C680 392 684 368 707 366C730 368 734 392 732 419Z" fill="#3671AE"/>
+<path d="M681 408H733V419C733 421 731 422 729 422H685C683 422 681 421 681 419Z" fill="#6B4A3A"/><rect x="680.500" y="402" width="53" height="7" fill="#2A2145"/><rect x="701" y="400.500" width="12" height="10" rx="1.500" fill="#FFC94D"/><rect x="704.500" y="403.500" width="5" height="4" fill="#2A2145"/>
+<path d="M704 428H680C678 420 685 417 693 418H704ZM710 428H734C736 420 729 417 721 418H710Z" fill="#2A2145"/>
+<path d="M726 374C738 370 744 362 748 352" stroke="#2C5F96" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M749 350L762 312" stroke="#D9DEEA" stroke-width="2.200" stroke-linecap="round"/><circle cx="749.500" cy="349" r="7" fill="#F3E2BF"/>
+<circle cx="707" cy="350" r="19" fill="#F1C3A0"/>
+<path d="M686 349C684 372 694 395 707 400C720 395 730 372 728 349C723 356 716 357 712 354C709 357 705 357 702 354C698 357 691 356 686 349Z" fill="#FBFDFE"/><path d="M700 380C702 385 705 389 707 391M715 374C714 380 711 386 709 389" stroke="#D3DCE8" stroke-width="1.600" stroke-linecap="round" fill="none"/>
+<circle cx="707" cy="350.500" r="5.600" fill="#E58F74"/><circle cx="698.500" cy="344.500" r="1.900" fill="#2A2145"/><circle cx="715.500" cy="344.500" r="1.900" fill="#2A2145"/>
+<path d="M683 342C688 318 694 298 712 280C716 277 720 281 718 285C715 292 722 318 731 342C716 336 698 336 683 342Z" fill="#C4302B"/><path d="M682 343C698 335 716 335 732 343" stroke="#A3231F" stroke-width="3.500" stroke-linecap="round" fill="none"/>
+<path class="funke f0" d="M762.0 305.0L762.0 293.0M766.3 307.5L778.5 300.5M766.3 312.5L775.9 318.0M762.0 315.0L762.0 322.0M757.7 312.5L750.7 316.5M757.7 307.5L744.7 300.0"/>
+<path class="funke f1" d="M765.0 304.8L768.0 299.6M768.0 310.0L775.0 310.0M765.0 315.2L772.0 327.3M759.0 315.2L753.0 325.6M756.0 310.0L745.0 310.0M759.0 304.8L756.0 299.6"/>
+<circle cx="762" cy="310" r="4" fill="#FFF7DC"/></g>
+<path d="M640 246Q778 300 916 262" stroke="#120D26" stroke-width="2.200" fill="none"/><g id="kette"></g>
+</svg>
+  <div class="titel">
+    <h1>Silvester im Kleingarten</h1>
+    <p>bei Börje &amp; Josie</p>
+  </div>
+</header>
+
+<main>
+  <dl class="infos">
+    <div><dt>Wann</dt><dd>Donnerstag, 31. Dezember, ab wann ihr wollt. Gerne auch schon so ab 16 Uhr.</dd></div>
+    <div><dt>Essen</dt><dd>Wir machen Chili: einen großen Topf mit Fleisch und einen kleineren vegetarischen.</dd></div>
+    <div><dt>Trinken</dt><dd>Bier besorgen wir. Restgetränke könnt ihr gerne mitbringen.</dd></div>
+  </dl>
+
+  <div class="spalten">
+    <section class="liste" aria-labelledby="h-liste">
+      <h2 id="h-liste">Wer bringt was mit?</h2>
+      <p>Tipp auf deinen Namen und trag ein, was du mitbringst. Isst du vegetarisch, setz dahinter das Häkchen.</p>
+      <div id="meldung" class="meldung" role="alert" hidden><p></p><button class="haupt" type="button">Noch mal laden</button></div>
+      <p id="fehlt" class="fehlt" hidden></p>
+      <div class="spalte" id="spalte" hidden><span aria-hidden="true">vegetarisch</span></div>
+      <ul class="leute" id="leute" hidden></ul>
+      <p id="laden">Liste wird geladen …</p>
+    </section>
+
+    <section class="einkauf" aria-labelledby="h-einkauf" id="einkauf" hidden>
+      <h2 id="h-einkauf">Einkaufsliste</h2>
+      <p id="fuer"></p>
+      <ul class="zettel" id="zettel"></ul>
+      <p id="toepfe"></p>
+    </section>
+  </div>
+  <p class="nur-vorlesen" aria-live="polite" id="ansage"></p>
+  <noscript><p class="meldung">Zum Eintragen muss JavaScript im Browser eingeschaltet sein.</p></noscript>
+</main>
+
+<script>
+'use strict';
+const API = 'https://silvester.fbw159.workers.dev';
+
+// Was gebraucht wird. „muster“ erkennt die Sachen auch im freien Textfeld.
+const SACHEN = [
+  { id: 'baguettes', name: 'Baguettes', muster: /baguette|ciabatta|brot/i },
+  { id: 'dips', name: 'Dips', muster: /dips?\b|hummus|guacamole|aioli|[tz]atziki|salsa|kräuterbutter/i },
+  { id: 'gummibaerchen', name: 'Gummibärchen', muster: /gummib|haribo|weingummi/i },
+  { id: 'berliner', name: 'Berliner für Mitternacht', kurz: 'Berliner', hinweis: n => `für jeden einen, also ${n} Stück`, muster: /berliner|pfannkuchen|krapfen/i },
+  { id: 'gluehwein', name: 'Glühwein', muster: /glühwein|gluehwein|punsch/i },
+  { id: 'getraenke', name: 'Andere Getränke', satz: 'andere Getränke', kurz: 'Getränke', muster: /getränk|sekt\b|(^|[^h])wein\b|saft\b|cola\b|limo|wasser\b|schnaps|likör|\b(gin|rum|vodka|wodka|mate|spezi)\b/i }
+];
+
+const $ = s => document.querySelector(s);
+const el = (tag, klasse, text) => {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const aufzaehlen = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+
+/* ---------- Zugang: der Code steckt im Link (#k=...) ---------- */
+const CODE = (() => {
+  const m = location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]+)/);
+  try {
+    if (m) { localStorage.setItem('silvester-code', m[1]); return m[1]; }
+    return localStorage.getItem('silvester-code');
+  } catch (e) { return m ? m[1] : null; }
+})();
+
+async function ruf(pfad, body) {
+  const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 12000);
+  try {
+    const r = await fetch(API + pfad, {
+      method: body ? 'POST' : 'GET', cache: 'no-store', signal: ab.signal,
+      headers: Object.assign({ 'X-Zugang': CODE }, body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (r.status === 401) throw new Error('zugang');
+    if (!r.ok) throw new Error('server');
+    return await r.json();
+  } finally { clearTimeout(uhr); }
+}
+
+/* ---------- Zustand ---------- */
+let d = null;            // Stand vom Server
+const zeilen = new Map(); // Name -> Elemente der Zeile
+const eintrag = n => d.eintraege[n] || { bringt: [], extra: '', veg: false };
+const kurz = id => { const s = SACHEN.find(x => x.id === id); return s ? s.kurz || s.name : null; };
+const alsText = e => [...e.bringt.map(kurz), e.extra].filter(Boolean).join(', ');
+const hat = (e, s) => e.bringt.includes(s.id) || s.muster.test(e.extra);
+
+function uebernehmen(neu) {
+  if (d && neu.stand < d.stand) return;   // ältere Antwort überholt
+  d = neu;
+  zeichnen();
+}
+
+async function laden() {
+  if (!CODE) return melden('Hier fehlt der Code aus der Einladung. Öffne die Seite bitte noch mal über den Link, den du bekommen hast.', false);
+  try {
+    uebernehmen(await ruf('/liste'));
+    $('#meldung').hidden = true;
+  } catch (e) {
+    if (e.message === 'zugang') melden('Dieser Link stimmt nicht ganz. Öffne die Seite bitte noch mal über den Link, den du bekommen hast.', false);
+    else if (!d) melden('Die Liste lässt sich gerade nicht laden. Prüf kurz deine Verbindung.', true);
+  }
+}
+function melden(text, nochmal) {
+  $('#laden').hidden = true;
+  $('#meldung p').textContent = text;
+  $('#meldung button').hidden = !nochmal;
+  $('#meldung').hidden = false;
+}
+
+/* ---------- Zeichnen ---------- */
+function zeichnen() {
+  $('#laden').hidden = true;
+  if ([...zeilen.keys()].join('|') !== d.gaeste.join('|')) leuteAufbauen();
+  for (const n of d.gaeste) {
+    const e = eintrag(n), z = zeilen.get(n), t = alsText(e);
+    z.li.classList.toggle('an', !!t);
+    z.bringt.textContent = t;
+    z.bringt.hidden = !t;
+    z.tun.textContent = t ? 'ändern' : 'eintragen';
+    if (!z.vegLaeuft) z.veg.checked = e.veg;
+  }
+  lichterkette(d.gaeste.map(n => !!alsText(eintrag(n))));
+
+  const alle = d.gaeste.map(eintrag);
+  const offen = SACHEN.filter(s => !alle.some(e => hat(e, s))).map(s => s.satz || s.name);
+  $('#fehlt').replaceChildren(...(offen.length
+    ? [el('b', '', 'Fehlt noch: '), offen.join(', ')]
+    : [el('b', '', 'Von allem ist etwas dabei. '), 'Mehr Dips und Getränke gehen immer.']));
+  for (const id of ['#fehlt', '#spalte', '#leute', '#einkauf']) $(id).hidden = !d.gaeste.length;
+  einkaufZeichnen();
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(tag, attr) { const e = document.createElementNS(SVG, tag); for (const k in attr) e.setAttribute(k, attr[k]); return e; }
+
+// Eine Lampe je Gast; sie geht an, sobald etwas eingetragen ist. Kabel: Kurve M640 246 Q778 300 916 262
+function lichterkette(an) {
+  const g = $('#kette');
+  if (g.childElementCount !== an.length) {
+    g.replaceChildren(...an.map((_, i) => {
+      const t = (i + .75) / (an.length + .5), u = 1 - t;
+      const x = u * u * 640 + 2 * u * t * 778 + t * t * 916, y = u * u * 246 + 2 * u * t * 300 + t * t * 262;
+      const l = svg('g', { class: 'lampe', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
+      l.append(svg('circle', { class: 'schein', cy: 11, r: 17 }), svg('rect', { x: -3, y: -1, width: 6, height: 6, fill: '#120D26' }),
+        svg('path', { class: 'glas', d: 'M-3 4C-4 7-7 8.500-7 13a7 7 0 0 0 14 0C7 8.500 4 7 3 4Z' }));
+      return l;
+    }));
+  }
+  an.forEach((x, i) => g.children[i].classList.toggle('an', x));
+}
+
+function leuteAufbauen() {
+  zeilen.clear();
+  $('#leute').replaceChildren(...d.gaeste.map(n => {
+    const li = el('li'), zeile = el('div', 'zeile'), wer = el('button', 'wer');
+    wer.type = 'button';
+    wer.setAttribute('aria-expanded', 'false');
+    const birne = svg('svg', { viewBox: '0 0 20 30', 'aria-hidden': 'true' });
+    birne.append(svg('rect', { class: 'sockel', x: 6.5, y: 1, width: 7, height: 7, rx: 1 }), svg('path', { class: 'glas', d: 'M6.500 8C5.500 12 1.500 14 1.500 20a8.500 8.500 0 0 0 17 0C18.500 14 14.500 12 13.500 8Z' }));
+    const mitte = el('span'), name = el('span', 'name', n), bringt = el('span', 'bringt'), tun = el('span', 'tun');
+    mitte.append(name, bringt);
+    wer.append(birne, mitte, tun);
+    wer.onclick = () => maske(n);
+    const vegLabel = el('label', 'veg'), veg = el('input');
+    veg.type = 'checkbox';
+    veg.setAttribute('aria-label', `${n} isst vegetarisch`);
+    veg.onchange = () => vegSetzen(n, veg.checked);
+    vegLabel.append(veg);
+    zeile.append(wer, vegLabel);
+    li.append(zeile);
+    zeilen.set(n, { li, wer, bringt, tun, veg, vegLaeuft: 0 });
+    return li;
+  }));
+}
+
+/* ---------- Eintragen ---------- */
+let offen = null;        // Name, dessen Maske gerade offen ist
+function schliessen(fokus) {
+  if (!offen) return;
+  const z = zeilen.get(offen);
+  offen = null;
+  if (!z) return;
+  z.li.querySelector('.maske')?.remove();
+  z.wer.setAttribute('aria-expanded', 'false');
+  if (fokus) z.wer.focus({ preventScroll: true });
+}
+
+function maske(n) {
+  if (offen === n) return schliessen(true);
+  schliessen(false);
+  offen = n;
+  const z = zeilen.get(n), e = eintrag(n), wahl = new Set(e.bringt);
+  z.wer.setAttribute('aria-expanded', 'true');
+
+  const form = el('form', 'maske'), feld = el('fieldset'), knoepfe = el('div', 'wahl');
+  feld.append(el('legend', '', `Was bringst du mit, ${n}?`), knoepfe);
+  for (const s of SACHEN) {
+    const b = el('button', '', s.name), andere = d.gaeste.filter(x => x !== n && hat(eintrag(x), s));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', wahl.has(s.id));
+    const info = [s.hinweis && s.hinweis(d.gaeste.length), andere.length && `${aufzaehlen(andere)} ${andere.length > 1 ? 'bringen' : 'bringt'} schon welche${s.id === 'gluehwein' ? 'n' : ''}`].filter(Boolean);
+    for (const i of info) b.append(el('small', '', i));
+    b.onclick = () => {
+      wahl.has(s.id) ? wahl.delete(s.id) : wahl.add(s.id);
+      b.setAttribute('aria-pressed', wahl.has(s.id));
+    };
+    knoepfe.append(b);
+  }
+  const label = el('label', 'frei', 'Etwas anderes oder genauer');
+  const text = el('input');
+  text.type = 'text'; text.maxLength = 160; text.value = e.extra; text.autocomplete = 'off'; text.enterKeyHint = 'done';
+  text.placeholder = 'z. B. 3 Baguettes, Nudelsalat';
+  label.append(text);
+  const leiste = el('div', 'knoepfe'), ok = el('button', 'haupt', 'Speichern'), ab = el('button', 'neben', 'Abbrechen');
+  ok.type = 'submit'; ab.type = 'button';
+  ab.onclick = () => schliessen(true);
+  leiste.append(ok, ab);
+  const panne = el('p', 'panne');
+  panne.setAttribute('role', 'alert');
+  form.append(feld, label, leiste, panne);
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    if (ok.disabled) return;
+    ok.disabled = true; ok.textContent = 'Speichert …'; panne.textContent = '';
+    try {
+      const neu = await ruf('/person', { name: n, bringt: SACHEN.map(s => s.id).filter(id => wahl.has(id)), extra: text.value });
+      if (offen === n) schliessen(true);
+      uebernehmen(neu);
+      const t = alsText(eintrag(n));
+      $('#ansage').textContent = t ? `Gespeichert: ${n} bringt mit: ${t}` : `Gespeichert: Bei ${n} steht nichts mehr.`;
+    } catch (e) {
+      ok.disabled = false; ok.textContent = 'Speichern';
+      panne.textContent = 'Nicht gespeichert. Prüf kurz deine Verbindung und tipp noch mal auf Speichern.';
+    }
+  };
+  z.li.append(form);
+  form.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+
+async function vegSetzen(n, wert) {
+  const z = zeilen.get(n);
+  z.vegLaeuft++;
+  try {
+    const neu = await ruf('/person', { name: n, veg: wert });
+    z.vegLaeuft--;
+    uebernehmen(neu);
+    $('#ansage').textContent = wert ? `Gespeichert: ${n} isst vegetarisch.` : `Gespeichert: ${n} isst mit Fleisch.`;
+  } catch (e) {
+    z.vegLaeuft--;
+    if (!z.vegLaeuft) z.veg.checked = eintrag(n).veg;
+    hinweis('Das Häkchen wurde nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.');
+  }
+}
+
+/* ---------- Einkaufsliste fürs Chili ---------- */
+const komma = (x, st = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: st });
+const auf = Math.ceil;
+const liter = portionen => komma(Math.round(portionen * .65 * 2) / 2);  // etwa 0,65 l je Portion, auf halbe Liter
+function mengen(n, veg) {
+  const v = Math.min(n, Math.max(2, veg));     // mindestens zwei vegetarische Portionen einplanen
+  const mit = n - v, ohne = v + 1, p = mit + ohne; // eine vegetarische Portion extra zum Probieren
+  const pl = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
+  return {
+    n, v, mit, ohne, p,
+    zettel: [
+      ['hack', `${komma(auf(mit * 1.5) / 10)} kg`, 'Hackfleisch', 'für den großen Topf'],
+      ['veghack', pl(auf(ohne / 2), 'Packung', 'Packungen'), 'vegetarisches Hack', 'je etwa 200 g'],
+      ['zwiebeln', auf(p / 2), 'Zwiebeln'],
+      ['knoblauch', pl(auf(p / 20), 'Knolle', 'Knollen'), 'Knoblauch'],
+      ['paprika', auf(p / 2), 'Paprika'],
+      ['bohnen', pl(auf(p / 2), 'Dose', 'Dosen'), 'Kidneybohnen', 'je 400 g'],
+      ['tomaten', pl(auf(p / 2), 'Dose', 'Dosen'), 'stückige Tomaten', 'je 400 g'],
+      ['mais', pl(auf(p / 5), 'Dose', 'Dosen'), 'Mais', 'je etwa 300 g'],
+      ['mark', pl(auf(p * 15 / 200), 'Tube', 'Tuben'), 'Tomatenmark', 'je 200 g'],
+      ['bruehe', '', 'Gemüsebrühe', `für ${komma(auf(p / 5) / 2)} Liter`],
+      ['schmand', pl(auf(n / 4), 'Becher', 'Becher'), 'Schmand', 'je 200 g, zum Obendrauf'],
+      ['gewuerze', '', 'Gewürze', 'Kreuzkümmel, Paprikapulver, Oregano, Chiliflocken, Salz, Pfeffer'],
+      ['oel', '', 'Öl zum Anbraten'],
+      ['bier', '1 Kiste', 'Bier']
+    ]
+  };
+}
+const ANTEIL = [[1 / 5, 'ein Fünftel'], [1 / 4, 'ein Viertel'], [1 / 3, 'ein Drittel'], [2 / 5, 'zwei Fünftel'], [1 / 2, 'die Hälfte'], [2 / 3, 'zwei Drittel'], [3 / 4, 'drei Viertel'], [1, 'alles']];
+
+function einkaufZeichnen() {
+  if (!d.gaeste.length) return;
+  const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length);
+  $('#fuer').textContent = `Fürs Chili, das besorgen Börje und Josie. Gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch.`;
+  const ul = $('#zettel');
+  if (!ul.childElementCount) {
+    ul.append(...m.zettel.map(([id]) => {
+      const li = el('li'), l = el('label'), c = el('input');
+      c.type = 'checkbox'; c.id = 'e-' + id;
+      c.onchange = () => gekauft(id, c);
+      l.append(c, el('span'));
+      li.append(l);
+      return li;
+    }));
+  }
+  m.zettel.forEach(([id, menge, was, dazu], i) => {
+    const l = ul.children[i].firstChild;
+    if (!l.firstChild.dataset.laeuft) l.firstChild.checked = !!d.einkauf[id];
+    l.lastChild.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
+  });
+  const teil = m.ohne / m.p, wort = ANTEIL.reduce((a, b) => Math.abs(b[0] - teil) < Math.abs(a[0] - teil) ? b : a)[1];
+  $('#toepfe').textContent = `Von Gemüse, Bohnen und Tomaten kommt rund ${wort} in den vegetarischen Topf. Das gibt etwa ${liter(m.mit)} Liter mit Fleisch und ${liter(m.ohne)} Liter vegetarisch.`;
+}
+
+async function gekauft(id, c) {
+  c.dataset.laeuft = '1';
+  try {
+    const neu = await ruf('/einkauf', { id, da: c.checked });
+    delete c.dataset.laeuft;
+    uebernehmen(neu);
+  } catch (e) {
+    delete c.dataset.laeuft;
+    c.checked = !!d.einkauf[id];
+    hinweis('Das Häkchen wurde nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.');
+  }
+}
+
+let hinweisUhr;
+function hinweis(text) {
+  let h = $('#hinweis');
+  if (!h) { h = el('p'); h.id = 'hinweis'; h.setAttribute('role', 'alert'); document.body.append(h); }
+  h.textContent = text;
+  h.hidden = false;
+  clearTimeout(hinweisUhr);
+  hinweisUhr = setTimeout(() => { h.hidden = true; }, 6000);
+}
+
+/* ---------- Start ---------- */
+lichterkette(Array(12).fill(false));
+$('#meldung button').onclick = laden;
+laden();
+setInterval(() => { if (document.visibilityState === 'visible' && CODE) laden(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') laden(); });
+</script>
+</body>
+</html>
