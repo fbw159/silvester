@@ -57,13 +57,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 }
 
 /* Aufbau */
-main{max-width:1080px;margin:0 auto;padding:14px 16px max(56px,env(safe-area-inset-bottom))}
-.infos{display:grid;gap:14px}
-.infos dt{font-family:var(--zier);font-size:1.2rem;line-height:1.3}
-.infos dd{max-width:34em}
+main{max-width:820px;margin:0 auto;padding:6px 16px max(56px,env(safe-area-inset-bottom))}
+.reiter{display:flex;border-bottom:2px solid var(--tinte)}
+.reiter button{flex:1 1 auto;min-height:54px;padding:8px 6px;white-space:nowrap;border:0;border-bottom:6px solid transparent;background:none;color:var(--leise);font-weight:600;font-size:clamp(.95rem,4.5vw,1.0625rem);line-height:1.2}
+.reiter button:hover{color:var(--tinte)}
+.reiter button[aria-selected=true]{border-bottom-color:var(--lampe);color:var(--tinte)}
+.infos{display:grid;gap:10px;margin-top:22px}
+.infos div{display:grid;grid-template-columns:5.4rem 1fr;align-items:baseline}
+.infos dt{font-family:var(--zier);font-size:1.125rem;line-height:1.35}
+.infos dd{line-height:1.4}
 h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);line-height:1.1}
-.liste,.einkauf{margin-top:44px}
-.liste>p{margin-top:.5rem;max-width:36em}
+.liste{margin-top:38px}
+.einkauf{margin-top:26px}
+.liste>p,.einkauf>p{margin-top:.5rem}
 .liste>.fehlt{margin-top:16px;padding:12px 14px;border-radius:4px;background:var(--lampe-hell)}
 .fehlt b{font-weight:600}
 .meldung{margin-top:18px;padding:14px;border:2px solid var(--rot);border-radius:4px;background:#fff}
@@ -71,26 +77,26 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 [hidden]{display:none!important}
 
 /* Namen */
-.spalte{display:flex;justify-content:flex-end;margin-top:18px;padding-bottom:4px;font-size:.9375rem;color:var(--leise)}
-.spalte span{width:92px;text-align:center}
-.leute{border-top:2px solid var(--tinte)}
-.leute>li{border-bottom:1px solid var(--linie)}
-.zeile{display:grid;grid-template-columns:1fr 92px;align-items:stretch}
-.wer{display:grid;grid-template-columns:24px 1fr auto;column-gap:10px;align-items:center;width:100%;min-height:62px;padding:9px 0;border:0;background:none;text-align:left}
+.leute{margin-top:16px;border:1px solid var(--linie);border-radius:4px;background:#fff}
+.leute>li+li{border-top:1px solid var(--linie)}
+.wer{display:grid;grid-template-columns:20px 1fr auto;column-gap:12px;align-items:center;width:100%;min-height:64px;padding:10px 12px;border:0;background:none;text-align:left}
 .wer svg{width:20px;height:30px;display:block}
-.wer .glas{fill:#D6DEE9;stroke:#8792AE;stroke-width:1.4}
+.wer .glas{fill:#E3E9F1;stroke:#8792AE;stroke-width:1.4}
 .wer .sockel{fill:#8792AE}
-.an>.zeile .glas{fill:var(--lampe);stroke:#B98412}
-.name{display:block;font-weight:600;font-size:1.1875rem;line-height:1.25;overflow-wrap:anywhere}
+.an>.wer .glas{fill:var(--lampe);stroke:#B98412}
+.kopf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.name{font-weight:600;font-size:1.1875rem;line-height:1.25;overflow-wrap:anywhere}
+.schild{padding:1px 7px 2px;border-radius:3px;background:#DCEEE2;color:#1D5636;font-size:.9375rem;line-height:1.3}
 .bringt{display:block;line-height:1.35;overflow-wrap:anywhere}
-.tun{padding:5px 0;color:#234FA8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-size:1rem}
-.wer:hover .tun{text-decoration-thickness:2px}
-.veg{display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.veg input,.zettel input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2px solid #7683A3;border-radius:6px;background:#fff center/20px no-repeat;cursor:pointer}
-.veg input:checked,.zettel input:checked{border-color:var(--gruen);background-color:var(--gruen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.500l4 4L16 6'/%3E%3C/svg%3E")}
+.tun{padding:6px 11px;border:2px solid var(--tinte);border-radius:4px;font-weight:600;font-size:1rem;line-height:1.2}
+.wer:hover .tun{background:var(--lampe-hell)}
+.an>.wer .tun{padding:8px 0;border:0;background:none;color:#234FA8;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.an>.wer:hover .tun{text-decoration-thickness:2px}
+.haken{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #7683A3;border-radius:6px;background:#fff center/20px no-repeat;cursor:pointer}
+.haken:checked{border-color:var(--gruen);background-color:var(--gruen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.500l4 4L16 6'/%3E%3C/svg%3E")}
 
 /* Eintragen */
-.maske{padding:4px 0 20px}
+.maske{padding:6px 14px 20px}
 .maske fieldset{min-width:0;margin:0;padding:0;border:0}
 .maske legend,.maske label.frei{display:block;padding:0;font-weight:500}
 .wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
@@ -100,7 +106,8 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 .wahl button[aria-pressed=true] small{color:var(--tinte)}
 .maske input[type=text]{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--tinte);border-radius:4px;background:#fff}
 .maske input::placeholder{color:#69748F;opacity:1}
-.knoepfe{display:flex;gap:8px;margin-top:14px}
+.ichveg{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;font-weight:500;cursor:pointer}
+.knoepfe{display:flex;gap:8px;margin-top:12px}
 .haupt{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--nacht);color:#fff;font-weight:600}
 .haupt:hover{background:#24386C}
 .haupt:disabled{opacity:.6;cursor:default}
@@ -108,24 +115,27 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 .panne{margin-top:10px;color:var(--rot);font-weight:500}
 
 /* Einkaufsliste */
-.einkauf{padding:22px 18px 20px;background:#fff;border:1px solid var(--linie);border-top:8px solid var(--gruen)}
-.einkauf p{margin-top:.5rem}
-.zettel{margin-top:12px}
-.zettel label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:46px;padding:7px 0;border-bottom:1px solid var(--linie);line-height:1.3;cursor:pointer}
+.gang{padding-top:22px}
+.gang h3{margin:0;padding-bottom:4px;border-bottom:2px solid var(--gruen);font-weight:600;font-size:1.0625rem}
+.zettel label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:48px;padding:7px 0;border-bottom:1px solid var(--linie);line-height:1.3;cursor:pointer}
 .zettel b{font-weight:600}
 .zettel small{display:block;font-size:.9375rem;color:var(--leise)}
 .zettel input:checked+span{color:var(--leise);text-decoration:line-through}
 .zettel input:checked+span b{font-weight:400}
+.einkauf>p.topf{margin-top:22px}
 #hinweis{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:30rem;margin:0 auto;padding:12px 16px;border-radius:4px;background:var(--tinte);color:#fff}
 
-@media (min-width:720px){
+@media (min-width:700px){
   main{padding-left:28px;padding-right:28px}
-  .infos{grid-template-columns:1.1fr 1.25fr 1fr;gap:32px}
+  .infos{grid-template-columns:repeat(3,1fr);gap:28px}
+  .infos div{display:block}
+  .wer{padding:10px 18px}
+  .maske{padding:6px 18px 22px 50px}
+  .mitte{display:grid;grid-template-columns:15rem 1fr;gap:16px;align-items:baseline}
+  .gaenge{columns:2;column-gap:44px}
+  .gang{break-inside:avoid}
 }
 @media (min-width:1700px){.garten{height:28vw}}
-@media (min-width:960px){
-  .spalten{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:start}
-}
 </style>
 </head>
 <body>
@@ -191,28 +201,34 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 </header>
 
 <main>
-  <dl class="infos">
-    <div><dt>Wann</dt><dd>Donnerstag, 31. Dezember, ab wann ihr wollt. Gerne auch schon so ab 16 Uhr.</dd></div>
-    <div><dt>Essen</dt><dd>Wir machen Chili: einen großen Topf mit Fleisch und einen kleineren vegetarischen.</dd></div>
-    <div><dt>Trinken</dt><dd>Bier besorgen wir. Restgetränke könnt ihr gerne mitbringen.</dd></div>
-  </dl>
+  <div class="reiter" role="tablist" aria-label="Bereiche">
+    <button type="button" role="tab" id="r-liste" aria-controls="b-liste" aria-selected="true">Mitbringen</button>
+    <button type="button" role="tab" id="r-einkauf" aria-controls="b-einkauf" aria-selected="false" tabindex="-1">Einkauf Börje &amp; Josie</button>
+  </div>
+  <div id="meldung" class="meldung" role="alert" hidden><p></p><button class="haupt" type="button">Noch mal laden</button></div>
 
-  <div class="spalten">
+  <div id="b-liste" role="tabpanel" aria-labelledby="r-liste">
+    <dl class="infos">
+      <div><dt>Wann</dt><dd>Donnerstag, 31. Dezember, ab wann ihr wollt. Gerne schon so ab 16 Uhr.</dd></div>
+      <div><dt>Essen</dt><dd>Wir machen Chili: ein großer Topf mit Fleisch, ein kleinerer vegetarisch.</dd></div>
+      <div><dt>Trinken</dt><dd>Bier besorgen wir. Restgetränke gerne mitbringen.</dd></div>
+    </dl>
     <section class="liste" aria-labelledby="h-liste">
       <h2 id="h-liste">Wer bringt was mit?</h2>
-      <p>Tipp auf deinen Namen und trag ein, was du mitbringst. Isst du vegetarisch, setz dahinter das Häkchen.</p>
-      <div id="meldung" class="meldung" role="alert" hidden><p></p><button class="haupt" type="button">Noch mal laden</button></div>
+      <p>Tipp auf deinen Namen und trag dich ein.</p>
       <p id="fehlt" class="fehlt" hidden></p>
-      <div class="spalte" id="spalte" hidden><span aria-hidden="true">vegetarisch</span></div>
       <ul class="leute" id="leute" hidden></ul>
-      <p id="laden">Liste wird geladen …</p>
+      <p class="laden">Liste wird geladen …</p>
     </section>
+  </div>
 
-    <section class="einkauf" aria-labelledby="h-einkauf" id="einkauf" hidden>
+  <div id="b-einkauf" role="tabpanel" aria-labelledby="r-einkauf" hidden>
+    <section class="einkauf" aria-labelledby="h-einkauf">
       <h2 id="h-einkauf">Einkaufsliste</h2>
+      <p class="laden">Liste wird geladen …</p>
       <p id="fuer"></p>
-      <ul class="zettel" id="zettel"></ul>
-      <p id="toepfe"></p>
+      <div class="gaenge" id="zettel"></div>
+      <p class="topf" id="toepfe"></p>
     </section>
   </div>
   <p class="nur-vorlesen" aria-live="polite" id="ansage"></p>
@@ -290,23 +306,24 @@ async function laden() {
   }
 }
 function melden(text, nochmal) {
-  $('#laden').hidden = true;
+  ladenWeg();
   $('#meldung p').textContent = text;
   $('#meldung button').hidden = !nochmal;
   $('#meldung').hidden = false;
 }
 
 /* ---------- Zeichnen ---------- */
+const ladenWeg = () => document.querySelectorAll('.laden').forEach(x => { x.hidden = true; });
 function zeichnen() {
-  $('#laden').hidden = true;
+  ladenWeg();
   if ([...zeilen.keys()].join('|') !== d.gaeste.join('|')) leuteAufbauen();
   for (const n of d.gaeste) {
     const e = eintrag(n), z = zeilen.get(n), t = alsText(e);
     z.li.classList.toggle('an', !!t);
     z.bringt.textContent = t;
     z.bringt.hidden = !t;
-    z.tun.textContent = t ? 'ändern' : 'eintragen';
-    if (!z.vegLaeuft) z.veg.checked = e.veg;
+    z.tun.textContent = t ? 'Ändern' : 'Eintragen';
+    z.schild.hidden = !e.veg;
   }
   lichterkette(d.gaeste.map(n => !!alsText(eintrag(n))));
 
@@ -315,7 +332,7 @@ function zeichnen() {
   $('#fehlt').replaceChildren(...(offen.length
     ? [el('b', '', 'Fehlt noch: '), offen.join(', ')]
     : [el('b', '', 'Von allem ist etwas dabei. '), 'Mehr Dips und Getränke gehen immer.']));
-  for (const id of ['#fehlt', '#spalte', '#leute', '#einkauf']) $(id).hidden = !d.gaeste.length;
+  for (const id of ['#fehlt', '#leute']) $(id).hidden = !d.gaeste.length;
   einkaufZeichnen();
 }
 
@@ -341,23 +358,18 @@ function lichterkette(an) {
 function leuteAufbauen() {
   zeilen.clear();
   $('#leute').replaceChildren(...d.gaeste.map(n => {
-    const li = el('li'), zeile = el('div', 'zeile'), wer = el('button', 'wer');
+    const li = el('li'), wer = el('button', 'wer');
     wer.type = 'button';
     wer.setAttribute('aria-expanded', 'false');
     const birne = svg('svg', { viewBox: '0 0 20 30', 'aria-hidden': 'true' });
     birne.append(svg('rect', { class: 'sockel', x: 6.5, y: 1, width: 7, height: 7, rx: 1 }), svg('path', { class: 'glas', d: 'M6.500 8C5.500 12 1.500 14 1.500 20a8.500 8.500 0 0 0 17 0C18.500 14 14.500 12 13.500 8Z' }));
-    const mitte = el('span'), name = el('span', 'name', n), bringt = el('span', 'bringt'), tun = el('span', 'tun');
-    mitte.append(name, bringt);
+    const mitte = el('span', 'mitte'), kopf = el('span', 'kopf'), schild = el('span', 'schild', 'vegetarisch'), bringt = el('span', 'bringt'), tun = el('span', 'tun');
+    kopf.append(el('span', 'name', n), schild);
+    mitte.append(kopf, bringt);
     wer.append(birne, mitte, tun);
     wer.onclick = () => maske(n);
-    const vegLabel = el('label', 'veg'), veg = el('input');
-    veg.type = 'checkbox';
-    veg.setAttribute('aria-label', `${n} isst vegetarisch`);
-    veg.onchange = () => vegSetzen(n, veg.checked);
-    vegLabel.append(veg);
-    zeile.append(wer, vegLabel);
-    li.append(zeile);
-    zeilen.set(n, { li, wer, bringt, tun, veg, vegLaeuft: 0 });
+    li.append(wer);
+    zeilen.set(n, { li, wer, schild, bringt, tun });
     return li;
   }));
 }
@@ -400,23 +412,26 @@ function maske(n) {
   text.type = 'text'; text.maxLength = 160; text.value = e.extra; text.autocomplete = 'off'; text.enterKeyHint = 'done';
   text.placeholder = 'z. B. 3 Baguettes, Nudelsalat';
   label.append(text);
+  const ichVeg = el('label', 'ichveg'), veg = el('input', 'haken');
+  veg.type = 'checkbox'; veg.checked = e.veg;
+  ichVeg.append(veg, 'Ich esse vegetarisch');
   const leiste = el('div', 'knoepfe'), ok = el('button', 'haupt', 'Speichern'), ab = el('button', 'neben', 'Abbrechen');
   ok.type = 'submit'; ab.type = 'button';
   ab.onclick = () => schliessen(true);
   leiste.append(ok, ab);
   const panne = el('p', 'panne');
   panne.setAttribute('role', 'alert');
-  form.append(feld, label, leiste, panne);
+  form.append(feld, label, ichVeg, leiste, panne);
   form.onsubmit = async ev => {
     ev.preventDefault();
     if (ok.disabled) return;
     ok.disabled = true; ok.textContent = 'Speichert …'; panne.textContent = '';
     try {
-      const neu = await ruf('/person', { name: n, bringt: SACHEN.map(s => s.id).filter(id => wahl.has(id)), extra: text.value });
+      const neu = await ruf('/person', { name: n, bringt: SACHEN.map(s => s.id).filter(id => wahl.has(id)), extra: text.value, veg: veg.checked });
       if (offen === n) schliessen(true);
       uebernehmen(neu);
       const t = alsText(eintrag(n));
-      $('#ansage').textContent = t ? `Gespeichert: ${n} bringt mit: ${t}` : `Gespeichert: Bei ${n} steht nichts mehr.`;
+      $('#ansage').textContent = `Gespeichert: ${n}${t ? ' bringt mit: ' + t : ''}${eintrag(n).veg ? ', isst vegetarisch' : ''}.`;
     } catch (e) {
       ok.disabled = false; ok.textContent = 'Speichern';
       panne.textContent = 'Nicht gespeichert. Prüf kurz deine Verbindung und tipp noch mal auf Speichern.';
@@ -424,21 +439,6 @@ function maske(n) {
   };
   z.li.append(form);
   form.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-}
-
-async function vegSetzen(n, wert) {
-  const z = zeilen.get(n);
-  z.vegLaeuft++;
-  try {
-    const neu = await ruf('/person', { name: n, veg: wert });
-    z.vegLaeuft--;
-    uebernehmen(neu);
-    $('#ansage').textContent = wert ? `Gespeichert: ${n} isst vegetarisch.` : `Gespeichert: ${n} isst mit Fleisch.`;
-  } catch (e) {
-    z.vegLaeuft--;
-    if (!z.vegLaeuft) z.veg.checked = eintrag(n).veg;
-    hinweis('Das Häkchen wurde nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.');
-  }
 }
 
 /* ---------- Einkaufsliste fürs Chili ---------- */
@@ -469,28 +469,39 @@ function mengen(n, veg) {
     ]
   };
 }
+const GAENGE = [
+  ['Gemüse', ['zwiebeln', 'knoblauch', 'paprika']],
+  ['Kühlregal', ['hack', 'veghack', 'schmand']],
+  ['Dosen und Vorrat', ['bohnen', 'tomaten', 'mais', 'mark', 'bruehe', 'gewuerze', 'oel']],
+  ['Getränke', ['bier']]
+];
 const ANTEIL = [[1 / 5, 'ein Fünftel'], [1 / 4, 'ein Viertel'], [1 / 3, 'ein Drittel'], [2 / 5, 'zwei Fünftel'], [1 / 2, 'die Hälfte'], [2 / 3, 'zwei Drittel'], [3 / 4, 'drei Viertel'], [1, 'alles']];
 
 function einkaufZeichnen() {
   if (!d.gaeste.length) return;
   const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length);
-  $('#fuer').textContent = `Fürs Chili, das besorgen Börje und Josie. Gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch.`;
-  const ul = $('#zettel');
-  if (!ul.childElementCount) {
-    ul.append(...m.zettel.map(([id]) => {
-      const li = el('li'), l = el('label'), c = el('input');
-      c.type = 'checkbox'; c.id = 'e-' + id;
-      c.onchange = () => gekauft(id, c);
-      l.append(c, el('span'));
-      li.append(l);
-      return li;
+  $('#fuer').textContent = `Fürs Chili, gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch.`;
+  const zettel = $('#zettel');
+  if (!zettel.childElementCount) {
+    zettel.append(...GAENGE.map(([titel, ids]) => {
+      const gang = el('div', 'gang'), ul = el('ul', 'zettel');
+      ul.append(...ids.map(id => {
+        const li = el('li'), l = el('label'), c = el('input', 'haken');
+        c.type = 'checkbox'; c.id = 'e-' + id;
+        c.onchange = () => gekauft(id, c);
+        l.append(c, el('span'));
+        li.append(l);
+        return li;
+      }));
+      gang.append(el('h3', '', titel), ul);
+      return gang;
     }));
   }
-  m.zettel.forEach(([id, menge, was, dazu], i) => {
-    const l = ul.children[i].firstChild;
-    if (!l.firstChild.dataset.laeuft) l.firstChild.checked = !!d.einkauf[id];
-    l.lastChild.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
-  });
+  for (const [id, menge, was, dazu] of m.zettel) {
+    const c = $('#e-' + id);
+    if (!c.dataset.laeuft) c.checked = !!d.einkauf[id];
+    c.nextSibling.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
+  }
   const teil = m.ohne / m.p, wort = ANTEIL.reduce((a, b) => Math.abs(b[0] - teil) < Math.abs(a[0] - teil) ? b : a)[1];
   $('#toepfe').textContent = `Von Gemüse, Bohnen und Tomaten kommt rund ${wort} in den vegetarischen Topf. Das gibt etwa ${liter(m.mit)} Liter mit Fleisch und ${liter(m.ohne)} Liter vegetarisch.`;
 }
@@ -517,6 +528,27 @@ function hinweis(text) {
   clearTimeout(hinweisUhr);
   hinweisUhr = setTimeout(() => { h.hidden = true; }, 6000);
 }
+
+/* ---------- Reiter ---------- */
+const reiter = [...document.querySelectorAll('[role=tab]')];
+function zeigen(id) {
+  for (const x of reiter) {
+    const an = x.id === id;
+    x.setAttribute('aria-selected', an);
+    x.tabIndex = an ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !an;
+  }
+  try { sessionStorage.setItem('silvester-reiter', id); } catch (e) {}
+}
+reiter.forEach((x, i) => {
+  x.onclick = () => zeigen(x.id);
+  x.onkeydown = ev => {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    const y = reiter[(i + 1) % reiter.length];
+    zeigen(y.id); y.focus();
+  };
+});
+try { if (sessionStorage.getItem('silvester-reiter') === 'r-einkauf') zeigen('r-einkauf'); } catch (e) {}
 
 /* ---------- Start ---------- */
 lichterkette(Array(12).fill(false));
