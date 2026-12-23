@@ -107,7 +107,8 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 .wahl button[aria-pressed=true] small{color:var(--tinte)}
 .maske input[type=text]{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--tinte);border-radius:4px;background:#fff}
 .maske input::placeholder{color:#69748F;opacity:1}
-.ichveg{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;font-weight:500;cursor:pointer}
+.ichesse{margin-top:12px}
+.ichveg{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
 .knoepfe{display:flex;gap:8px;margin-top:12px}
 .haupt{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--nacht);color:#fff;font-weight:600}
 .haupt:hover{background:#24386C}
@@ -211,7 +212,7 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
   <div id="b-liste" role="tabpanel" aria-labelledby="r-liste">
     <dl class="infos">
       <div><dt>Wann</dt><dd>Donnerstag, 31. Dezember, ab wann ihr wollt. Gerne schon so ab 16 Uhr.</dd></div>
-      <div><dt>Essen</dt><dd>Wir machen Chili: ein großer Topf mit Fleisch, ein kleinerer vegetarisch.</dd></div>
+      <div><dt>Essen</dt><dd>Wir machen Chili: ein großer Topf mit Fleisch, ein kleinerer vegetarisch und vegan.</dd></div>
       <div><dt>Trinken</dt><dd>Bier besorgen wir. Restgetränke gerne mitbringen.</dd></div>
     </dl>
     <section class="liste" aria-labelledby="h-liste">
@@ -287,6 +288,7 @@ let d = null;            // Stand vom Server
 const zeilen = new Map(); // Name -> Elemente der Zeile
 const eintrag = n => d.eintraege[n] || { bringt: [], extra: '', veg: false };
 const kurz = id => { const s = SACHEN.find(x => x.id === id); return s ? s.kurz || s.name : null; };
+const isst = e => e.veg === 'vegan' ? 'vegan' : e.veg ? 'vegetarisch' : '';
 const alsText = e => [...e.bringt.map(kurz), e.extra].filter(Boolean).join(', ');
 const hat = (e, s) => e.bringt.includes(s.id) || s.muster.test(e.extra);
 
@@ -324,6 +326,7 @@ function zeichnen() {
     z.bringt.textContent = t;
     z.bringt.hidden = !t;
     z.tun.textContent = t ? 'Ändern' : 'Eintragen';
+    z.schild.textContent = isst(e);
     z.schild.hidden = !e.veg;
   }
   lichterkette(d.gaeste.map(n => !!alsText(eintrag(n))));
@@ -364,7 +367,7 @@ function leuteAufbauen() {
     wer.setAttribute('aria-expanded', 'false');
     const birne = svg('svg', { viewBox: '0 0 20 30', 'aria-hidden': 'true' });
     birne.append(svg('rect', { class: 'sockel', x: 6.5, y: 1, width: 7, height: 7, rx: 1 }), svg('path', { class: 'glas', d: 'M6.500 8C5.500 12 1.500 14 1.500 20a8.500 8.500 0 0 0 17 0C18.500 14 14.500 12 13.500 8Z' }));
-    const mitte = el('span', 'mitte'), kopf = el('span', 'kopf'), schild = el('span', 'schild', 'vegetarisch'), bringt = el('span', 'bringt'), tun = el('span', 'tun');
+    const mitte = el('span', 'mitte'), kopf = el('span', 'kopf'), schild = el('span', 'schild'), bringt = el('span', 'bringt'), tun = el('span', 'tun');
     kopf.append(el('span', 'name', n), schild);
     mitte.append(kopf, bringt);
     wer.append(birne, mitte, tun);
@@ -413,26 +416,32 @@ function maske(n) {
   text.type = 'text'; text.maxLength = 160; text.value = e.extra; text.autocomplete = 'off'; text.enterKeyHint = 'done';
   text.placeholder = 'z. B. 3 Baguettes, Nudelsalat';
   label.append(text);
-  const ichVeg = el('label', 'ichveg'), veg = el('input', 'haken');
-  veg.type = 'checkbox'; veg.checked = e.veg;
-  ichVeg.append(veg, 'Ich esse vegetarisch');
+  // Zwei Häkchen, höchstens eins davon gesetzt
+  const ichesse = el('div', 'ichesse'), haken = ['vegetarisch', 'vegan'].map(art => {
+    const l = el('label', 'ichveg'), c = el('input', 'haken');
+    c.type = 'checkbox'; c.value = art; c.checked = isst(e) === art;
+    c.onchange = () => { if (c.checked) haken.forEach(x => { if (x !== c) x.checked = false; }); };
+    l.append(c, 'Ich esse ' + art);
+    ichesse.append(l);
+    return c;
+  });
   const leiste = el('div', 'knoepfe'), ok = el('button', 'haupt', 'Speichern'), ab = el('button', 'neben', 'Abbrechen');
   ok.type = 'submit'; ab.type = 'button';
   ab.onclick = () => schliessen(true);
   leiste.append(ok, ab);
   const panne = el('p', 'panne');
   panne.setAttribute('role', 'alert');
-  form.append(feld, label, ichVeg, leiste, panne);
+  form.append(feld, label, ichesse, leiste, panne);
   form.onsubmit = async ev => {
     ev.preventDefault();
     if (ok.disabled) return;
     ok.disabled = true; ok.textContent = 'Speichert …'; panne.textContent = '';
     try {
-      const neu = await ruf('/person', { name: n, bringt: SACHEN.map(s => s.id).filter(id => wahl.has(id)), extra: text.value, veg: veg.checked });
+      const neu = await ruf('/person', { name: n, bringt: SACHEN.map(s => s.id).filter(id => wahl.has(id)), extra: text.value, veg: haken.find(c => c.checked)?.value || false });
       if (offen === n) schliessen(true);
       uebernehmen(neu);
       const t = alsText(eintrag(n));
-      $('#ansage').textContent = `Gespeichert: ${n}${t ? ' bringt mit: ' + t : ''}${eintrag(n).veg ? ', isst vegetarisch' : ''}.`;
+      $('#ansage').textContent = `Gespeichert: ${n}${t ? ' bringt mit: ' + t : ''}${eintrag(n).veg ? ', isst ' + isst(eintrag(n)) : ''}.`;
     } catch (e) {
       ok.disabled = false; ok.textContent = 'Speichern';
       panne.textContent = 'Nicht gespeichert. Prüf kurz deine Verbindung und tipp noch mal auf Speichern.';
@@ -446,15 +455,15 @@ function maske(n) {
 const komma = (x, st = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: st });
 const auf = Math.ceil;
 const liter = portionen => komma(Math.round(portionen * .65 * 2) / 2);  // etwa 0,65 l je Portion, auf halbe Liter
-function mengen(n, veg) {
-  const v = Math.min(n, Math.max(2, veg));     // mindestens zwei vegetarische Portionen einplanen
-  const mit = n - v, ohne = v + 1, p = mit + ohne; // eine vegetarische Portion extra zum Probieren
+function mengen(n, veg, vegan = 0) {            // veg = vegetarisch und vegan zusammen
+  const v = Math.min(n, Math.max(2, veg));     // mindestens zwei Portionen ohne Fleisch einplanen
+  const mit = n - v, ohne = v + 1, p = mit + ohne; // eine Portion ohne Fleisch extra zum Probieren
   const pl = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
   return {
     n, v, mit, ohne, p,
     zettel: [
       ['hack', `${komma(auf(mit * 1.5) / 10)} kg`, 'Hackfleisch', 'für den großen Topf'],
-      ['veghack', pl(auf(ohne / 2), 'Packung', 'Packungen'), 'vegetarisches Hack', 'je etwa 200 g'],
+      ['veghack', pl(auf(ohne / 2), 'Packung', 'Packungen'), 'veganes Hack', 'je etwa 200 g'],
       ['zwiebeln', auf(p / 2), 'Zwiebeln'],
       ['knoblauch', pl(auf(p / 20), 'Knolle', 'Knollen'), 'Knoblauch'],
       ['paprika', auf(p / 2), 'Paprika'],
@@ -462,8 +471,8 @@ function mengen(n, veg) {
       ['tomaten', pl(auf(p / 2), 'Dose', 'Dosen'), 'stückige Tomaten', 'je 400 g'],
       ['mais', pl(auf(p / 5), 'Dose', 'Dosen'), 'Mais', 'je etwa 300 g'],
       ['mark', pl(auf(p * 15 / 200), 'Tube', 'Tuben'), 'Tomatenmark', 'je 200 g'],
-      ['bruehe', '', 'Gemüsebrühe', `für ${komma(auf(p / 5) / 2)} Liter`],
-      ['schmand', pl(auf(n / 4), 'Becher', 'Becher'), 'Schmand', 'je 200 g, zum Obendrauf'],
+      ['bruehe', '', 'Gemüsebrühe', `vegan, für ${komma(auf(p / 5) / 2)} Liter`],
+      ['schmand', pl(auf((n - vegan) / 4), 'Becher', 'Becher'), 'Schmand', 'je 200 g, separat zum Obendrauf'],
       ['gewuerze', '', 'Gewürze', 'Kreuzkümmel, Paprikapulver, Oregano, Chiliflocken, Salz, Pfeffer'],
       ['oel', '', 'Öl zum Anbraten'],
       ['bier', '1 Kiste', 'Bier']
@@ -480,8 +489,8 @@ const ANTEIL = [[1 / 5, 'ein Fünftel'], [1 / 4, 'ein Viertel'], [1 / 3, 'ein Dr
 
 function einkaufZeichnen() {
   if (!d.gaeste.length) return;
-  const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length);
-  $('#fuer').textContent = `Fürs Chili, gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch.`;
+  const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length, d.gaeste.filter(n => isst(eintrag(n)) === 'vegan').length);
+  $('#fuer').textContent = `Fürs Chili, gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch oder vegan.`;
   const zettel = $('#zettel');
   if (!zettel.childElementCount) {
     zettel.append(...GAENGE.map(([titel, ids]) => {
@@ -504,7 +513,7 @@ function einkaufZeichnen() {
     c.nextSibling.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
   }
   const teil = m.ohne / m.p, wort = ANTEIL.reduce((a, b) => Math.abs(b[0] - teil) < Math.abs(a[0] - teil) ? b : a)[1];
-  $('#toepfe').textContent = `Von Gemüse, Bohnen und Tomaten kommt rund ${wort} in den vegetarischen Topf. Das gibt etwa ${liter(m.mit)} Liter mit Fleisch und ${liter(m.ohne)} Liter vegetarisch.`;
+  $('#toepfe').textContent = `Von Gemüse, Bohnen und Tomaten kommt rund ${wort} in den veganen Topf. Das gibt etwa ${liter(m.mit)} Liter mit Fleisch und ${liter(m.ohne)} Liter vegan.`;
 }
 
 async function gekauft(id, c) {
