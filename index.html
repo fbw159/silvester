@@ -117,14 +117,33 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 .panne{margin-top:10px;color:var(--rot);font-weight:500}
 
 /* Einkaufsliste */
-.gang{padding-top:22px}
+.gaenge{margin-top:10px}
+.gang{padding-bottom:24px}
 .gang h3{margin:0;padding-bottom:4px;border-bottom:2px solid var(--gruen);font-weight:600;font-size:1.0625rem}
 .zettel label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:48px;padding:7px 0;border-bottom:1px solid var(--linie);line-height:1.3;cursor:pointer}
 .zettel b{font-weight:600}
 .zettel small{display:block;font-size:.9375rem;color:var(--leise)}
 .zettel input:checked+span{color:var(--leise);text-decoration:line-through}
 .zettel input:checked+span b{font-weight:400}
-.einkauf>p.topf{margin-top:22px}
+.link{min-height:44px;padding:0;border:0;background:none;color:#234FA8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* Rezept */
+.rezept{margin-top:32px;scroll-margin-top:16px}
+.rezept>p{margin-top:.5rem;max-width:40em}
+.rezept a{color:#234FA8;text-underline-offset:3px}
+.kochen{display:grid;gap:26px;margin-top:20px}
+.kochen table{width:100%;border-collapse:collapse;line-height:1.3}
+.kochen th{font-weight:600;text-align:left}
+.kochen thead th{padding:0 0 6px 10px;border-bottom:2px solid var(--gruen);vertical-align:bottom}
+.kochen thead td{border-bottom:2px solid var(--gruen)}
+.kochen tbody th{padding:8px 0;border-bottom:1px solid var(--linie);font-weight:400}
+.kochen tbody td{padding:8px 0 8px 10px;border-bottom:1px solid var(--linie);font-weight:600;white-space:nowrap}
+.klein{margin-top:10px;font-size:.9375rem;line-height:1.4;color:var(--leise)}
+.kochen ol{margin:0;padding:0;list-style:none;counter-reset:schritt}
+.kochen ol li{position:relative;padding:0 0 16px 42px;counter-increment:schritt}
+.kochen ol li::before{content:counter(schritt);position:absolute;left:0;top:-1px;width:28px;font:400 1.35rem/1.2 var(--zier)}
+.rezept b{font-weight:600}
+.rezept>.tipp{margin-top:6px;padding:12px 14px;border-radius:4px;background:var(--lampe-hell)}
 #hinweis{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:30rem;margin:0 auto;padding:12px 16px;border-radius:4px;background:var(--tinte);color:#fff}
 
 @media (min-width:700px){
@@ -136,6 +155,7 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
   .mitte{display:grid;grid-template-columns:15rem 1fr;gap:16px;align-items:baseline}
   .gaenge{columns:2;column-gap:44px}
   .gang{break-inside:avoid}
+  .kochen{grid-template-columns:20rem 1fr;gap:44px}
 }
 @media (min-width:1700px){.garten{height:28vw}}
 </style>
@@ -229,8 +249,32 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
       <h2 id="h-einkauf">Einkaufsliste</h2>
       <p class="laden">Liste wird geladen …</p>
       <p id="fuer"></p>
+      <button type="button" class="link" id="zum-rezept" hidden>Zum Rezept</button>
       <div class="gaenge" id="zettel"></div>
-      <p class="topf" id="toepfe"></p>
+    </section>
+
+    <section class="rezept" id="rezept" aria-labelledby="h-rezept" hidden>
+      <h2 id="h-rezept">Rezept</h2>
+      <p>Nach dem <a href="https://emmikochteinfach.de/chili-con-carne-rezept-schnell-und-einfach/" target="_blank" rel="noopener noreferrer">Chili con Carne von Emmi kocht einfach</a> (4,98 von 5 Sternen bei 365 Bewertungen), umgerechnet auf zwei Töpfe. Extra dabei sind Kreuzkümmel, Oregano und Zartbitterschokolade. Mit weniger Cayennepfeffer bleibt es schön mild.</p>
+      <div class="kochen">
+        <div>
+          <table>
+            <thead><tr><td></td><th scope="col">Mit Fleisch</th><th scope="col">Vegan</th></tr></thead>
+            <tbody id="topfmengen"></tbody>
+          </table>
+          <p class="klein" id="topfgroesse"></p>
+        </div>
+        <ol>
+          <li>Zwiebeln und Knoblauch fein würfeln, Paprika klein schneiden. Bohnen und Mais abgießen, die Bohnen kurz abspülen.</li>
+          <li><b>Großer Topf:</b> Das Hack <span id="portionen">portionsweise</span> in heißem Öl krümelig und richtig braun braten, salzen und herausnehmen. Alles auf einmal würde eher kochen als braten.</li>
+          <li>Zwiebeln und Knoblauch im selben Topf glasig dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Oregano eine Minute mitrösten, dann die Paprikawürfel dazugeben.</li>
+          <li>Hack, passierte Tomaten, Bohnen, Mais und Cayennepfeffer hinein und aufkochen. Mit Deckel bei kleiner Hitze mindestens 25 Minuten köcheln lassen, besser 45. Ab und zu umrühren. Wird es zu dick, etwas Wasser dazugeben.</li>
+          <li>Die Schokolade darin schmelzen lassen. Mit Salz und einer Prise Zucker abschmecken.</li>
+          <li><b>Kleiner Topf:</b> Genauso, nur mit veganem Hack und eigenem Kochlöffel. Das Hack nach dem Anbraten beiseitestellen und erst für die letzten 10 Minuten dazugeben, dann bleibt es bissfest.</li>
+          <li>Schmand und Tabasco separat auf den Tisch stellen. So bleibt der kleine Topf vegan, und jeder macht es sich so scharf, wie er mag.</li>
+        </ol>
+      </div>
+      <p class="tipp"><b>Am besten am Vortag kochen,</b> aufgewärmt schmeckt es oft noch besser. Danach zügig abkühlen lassen, kalt stellen und vor dem Essen einmal richtig aufkochen.</p>
     </section>
   </div>
   <p class="nur-vorlesen" aria-live="polite" id="ansage"></p>
@@ -448,45 +492,70 @@ function maske(n) {
     }
   };
   z.li.append(form);
-  form.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  form.scrollIntoView({ block: 'nearest', behavior: sanft() });
 }
 
-/* ---------- Einkaufsliste fürs Chili ---------- */
+/* ---------- Mengen fürs Chili ----------
+   Grundrezept für 4 Portionen: 500 g Hack, 800 g passierte Tomaten, 1-2 Paprika, 1 Zwiebel, 1 Knoblauchzehe,
+   1 Dose Bohnen, 1 kleine Dose Mais, 50 g Tomatenmark. Mit Nachschlag reicht es hier für 3 Leute. */
 const komma = (x, st = 1) => x.toLocaleString('de-DE', { maximumFractionDigits: st });
 const auf = Math.ceil;
-const liter = portionen => komma(Math.round(portionen * .65 * 2) / 2);  // etwa 0,65 l je Portion, auf halbe Liter
-function mengen(n, veg, vegan = 0) {            // veg = vegetarisch und vegan zusammen
-  const v = Math.min(n, Math.max(2, veg));     // mindestens zwei Portionen ohne Fleisch einplanen
-  const mit = n - v, ohne = v + 1, p = mit + ohne; // eine Portion ohne Fleisch extra zum Probieren
-  const pl = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
+const pl = (x, eins, viele) => `${bruch(x)} ${x <= 1 ? eins : viele}`;
+function bruch(x) {                              // 4.5 -> „4½“, auf Viertel gerundet
+  const v = Math.round(x * 4), g = Math.floor(v / 4);
+  return (g || v % 4 === 0 ? String(g) : '') + ['', '¼', '½', '¾'][v % 4];
+}
+const loeffel = tl => tl >= 3 && Number.isInteger(tl * 4 / 3) ? bruch(tl / 3) + ' EL' : bruch(tl) + ' TL';
+
+function mengen(n, veg, vegan = 0) {             // veg = vegetarisch und vegan zusammen
+  const v = Math.min(n, Math.max(2, veg));       // mindestens zwei Leute ohne Fleisch einplanen
+  const rezepte = leute => auf(leute * 2 / 3) / 2;   // Zahl der Grundrezepte, auf halbe aufgerundet
+  const G = rezepte(n - v), K = rezepte(v + 1);  // großer Topf; kleiner Topf mit einer Portion extra zum Probieren
+  const S = G + K, tomaten = x => auf(x * 1.6);  // Tomaten in Packungen zu 500 g
+  const beide = f => [f(G), f(K)];
   return {
-    n, v, mit, ohne, p,
+    n, v, G, K,
     zettel: [
-      ['hack', `${komma(auf(mit * 1.5) / 10)} kg`, 'Hackfleisch', 'für den großen Topf'],
-      ['veghack', pl(auf(ohne / 2), 'Packung', 'Packungen'), 'veganes Hack', 'je etwa 200 g'],
-      ['zwiebeln', auf(p / 2), 'Zwiebeln'],
-      ['knoblauch', pl(auf(p / 20), 'Knolle', 'Knollen'), 'Knoblauch'],
-      ['paprika', auf(p / 2), 'Paprika'],
-      ['bohnen', pl(auf(p / 2), 'Dose', 'Dosen'), 'Kidneybohnen', 'je 400 g'],
-      ['tomaten', pl(auf(p / 2), 'Dose', 'Dosen'), 'stückige Tomaten', 'je 400 g'],
-      ['mais', pl(auf(p / 5), 'Dose', 'Dosen'), 'Mais', 'je etwa 300 g'],
-      ['mark', pl(auf(p * 15 / 200), 'Tube', 'Tuben'), 'Tomatenmark', 'je 200 g'],
-      ['bruehe', '', 'Gemüsebrühe', `vegan, für ${komma(auf(p / 5) / 2)} Liter`],
+      ['zwiebeln', auf(S), 'Zwiebeln'],
+      ['knoblauch', pl(auf(S / 10), 'Knolle', 'Knollen'), 'Knoblauch'],
+      ['paprika', auf(S * 1.5), 'rote Paprika'],
+      ['hack', `${komma(G * .5, 2)} kg`, 'Hackfleisch', 'Rind oder gemischt'],
+      ['veghack', pl(auf(K * 2), 'Packung', 'Packungen'), 'veganes Hack', 'je etwa 200 g'],
       ['schmand', pl(auf((n - vegan) / 4), 'Becher', 'Becher'), 'Schmand', 'je 200 g, separat zum Obendrauf'],
-      ['gewuerze', '', 'Gewürze', 'Kreuzkümmel, Paprikapulver, Oregano, Chiliflocken, Salz, Pfeffer'],
-      ['oel', '', 'Öl zum Anbraten'],
+      ['passierte', pl(tomaten(G) + tomaten(K), 'Packung', 'Packungen'), 'passierte Tomaten', 'je 500 g'],
+      ['bohnen', pl(auf(S), 'Dose', 'Dosen'), 'Kidneybohnen', 'je 400 g'],
+      ['mais', pl(auf(S / 2), 'Dose', 'Dosen'), 'Mais', 'je etwa 300 g'],
+      ['mark', pl(auf(S / 4), 'Tube', 'Tuben'), 'Tomatenmark', 'je 200 g'],
+      ['schokolade', '1 Tafel', 'Zartbitterschokolade', 'vegan, ab 70 % Kakao'],
+      ['gewuerze', '', 'Gewürze', 'Paprikapulver edelsüß, Kreuzkümmel, Oregano, Cayennepfeffer, Salz, Zucker'],
+      ['oel', '', 'Olivenöl'],
+      ['tabasco', '', 'Tabasco', 'für alle, die es schärfer mögen'],
       ['bier', '1 Kiste', 'Bier']
+    ],
+    toepfe: [
+      ['Hack / veganes Hack', `${komma(G * .5, 2)} kg`, `${komma(K * 400)} g`],
+      ['Zwiebeln', ...beide(bruch)],
+      ['Knoblauchzehen', ...beide(x => auf(x))],
+      ['Rote Paprika', ...beide(x => bruch(auf(x * 3) / 2))],
+      ['Passierte Tomaten', ...beide(x => `${tomaten(x)} Pack.`)],
+      ['Kidneybohnen', ...beide(x => pl(x, 'Dose', 'Dosen'))],
+      ['Mais', ...beide(x => pl(x / 2, 'Dose', 'Dosen'))],
+      ['Tomatenmark', ...beide(x => `${komma(x * 50)} g`)],
+      ['Olivenöl', ...beide(x => `${komma(x * 2)} EL`)],
+      ['Paprikapulver edelsüß', ...beide(x => loeffel(x * 1.5))],
+      ['Kreuzkümmel', ...beide(loeffel)],
+      ['Oregano', ...beide(loeffel)],
+      ['Cayennepfeffer', '¼ TL', '1 Prise'],
+      ['Zartbitterschokolade', ...beide(x => `${komma(Math.round(x * 3) * 5)} g`)]
     ]
   };
 }
 const GAENGE = [
   ['Gemüse', ['zwiebeln', 'knoblauch', 'paprika']],
   ['Kühlregal', ['hack', 'veghack', 'schmand']],
-  ['Dosen und Vorrat', ['bohnen', 'tomaten', 'mais', 'mark', 'bruehe', 'gewuerze', 'oel']],
+  ['Dosen und Vorrat', ['passierte', 'bohnen', 'mais', 'mark', 'schokolade', 'gewuerze', 'oel', 'tabasco']],
   ['Getränke', ['bier']]
 ];
-const ANTEIL = [[1 / 5, 'ein Fünftel'], [1 / 4, 'ein Viertel'], [1 / 3, 'ein Drittel'], [2 / 5, 'zwei Fünftel'], [1 / 2, 'die Hälfte'], [2 / 3, 'zwei Drittel'], [3 / 4, 'drei Viertel'], [1, 'alles']];
-
 function einkaufZeichnen() {
   if (!d.gaeste.length) return;
   const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length, d.gaeste.filter(n => isst(eintrag(n)) === 'vegan').length);
@@ -512,8 +581,15 @@ function einkaufZeichnen() {
     if (!c.dataset.laeuft) c.checked = !!d.einkauf[id];
     c.nextSibling.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
   }
-  const teil = m.ohne / m.p, wort = ANTEIL.reduce((a, b) => Math.abs(b[0] - teil) < Math.abs(a[0] - teil) ? b : a)[1];
-  $('#toepfe').textContent = `Von Gemüse, Bohnen und Tomaten kommt rund ${wort} in den veganen Topf. Das gibt etwa ${liter(m.mit)} Liter mit Fleisch und ${liter(m.ohne)} Liter vegan.`;
+  $('#topfmengen').replaceChildren(...m.toepfe.map(([was, gross, klein]) => {
+    const tr = el('tr'), th = el('th', '', was);
+    th.scope = 'row';
+    tr.append(th, el('td', '', String(gross)), el('td', '', String(klein)));
+    return tr;
+  }));
+  $('#topfgroesse').textContent = `Ergibt etwa ${komma(m.G * 2)} Liter mit Fleisch und ${komma(m.K * 2)} Liter vegan. Der große Topf sollte mindestens ${komma(auf(m.G * 2) + 2)} Liter fassen.`;
+  $('#portionen').textContent = m.G > 1 ? `in ${auf(m.G)} Portionen` : '';
+  $('#rezept').hidden = $('#zum-rezept').hidden = false;
 }
 
 async function gekauft(id, c) {
@@ -559,6 +635,9 @@ reiter.forEach((x, i) => {
   };
 });
 try { if (sessionStorage.getItem('silvester-reiter') === 'r-einkauf') zeigen('r-einkauf'); } catch (e) {}
+
+const sanft = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+$('#zum-rezept').onclick = () => $('#rezept').scrollIntoView({ behavior: sanft() });
 
 /* ---------- Start ---------- */
 lichterkette(Array(12).fill(false));
