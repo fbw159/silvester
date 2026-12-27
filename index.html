@@ -342,10 +342,25 @@ function uebernehmen(neu) {
   zeichnen();
 }
 
+// Absagen: Wer hier steht, wird beim nächsten Laden dauerhaft von der gespeicherten Gästeliste genommen.
+// Statt der Namen stehen hier nur Prüfsummen aus Zugangscode und Name. Kommt jemand doch, den Eintrag wieder löschen.
+const ABGESAGT = ['922d8092fcf956d19da2475e', '85ef474c857d6f7f243f00e9'];
+async function pruefsumme(name) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(CODE + '|' + name));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+async function ohneAbsagen(neu) {
+  const gaeste = [];
+  for (const n of neu.gaeste) if (!ABGESAGT.includes(await pruefsumme(n))) gaeste.push(n);
+  if (gaeste.length === neu.gaeste.length || !gaeste.length) return neu;
+  try { return await ruf('/gaeste', { namen: gaeste }); }
+  catch (e) { return { ...neu, gaeste }; }       // Speichern klappt gerade nicht: trotzdem schon richtig anzeigen
+}
+
 async function laden() {
   if (!CODE) return melden('Hier fehlt der Code aus der Einladung. Öffne die Seite bitte noch mal über den Link, den du bekommen hast.', false);
   try {
-    uebernehmen(await ruf('/liste'));
+    uebernehmen(await ohneAbsagen(await ruf('/liste')));
     $('#meldung').hidden = true;
   } catch (e) {
     if (e.message === 'zugang') melden('Dieser Link stimmt nicht ganz. Öffne die Seite bitte noch mal über den Link, den du bekommen hast.', false);
