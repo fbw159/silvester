@@ -127,6 +127,19 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 .zettel input:checked+span b{font-weight:400}
 .link{min-height:44px;padding:0;border:0;background:none;color:#234FA8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
+/* Gästeliste */
+.gast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 12px}
+.weg{min-height:44px;padding:0 11px;border:2px solid var(--tinte);border-radius:4px;background:none;font-weight:600;font-size:1rem}
+.weg:hover{background:var(--lampe-hell)}
+.frage{padding:12px 12px 14px;background:var(--lampe-hell)}
+.frage p{line-height:1.4;overflow-wrap:anywhere}
+.haupt.rot{background:var(--rot)}
+.haupt.rot:hover{background:#8C1F1B}
+.neu{margin-top:22px}
+.neu label{font-weight:500}
+.neu div{display:flex;gap:8px;margin-top:6px}
+.neu input{flex:1 1 0;min-width:0;height:48px;padding:0 12px;border:2px solid var(--tinte);border-radius:4px;background:#fff}
+
 /* Rezept */
 .rezept{margin-top:32px;scroll-margin-top:16px}
 .rezept>p{margin-top:.5rem;max-width:40em}
@@ -151,6 +164,9 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
   .infos{grid-template-columns:repeat(3,1fr);gap:28px}
   .infos div{display:block}
   .wer{padding:10px 18px}
+  .gast{padding:8px 18px}
+  .frage{padding:14px 18px 16px}
+  .neu div{max-width:26rem}
   .maske{padding:6px 18px 22px 50px}
   .mitte{display:grid;grid-template-columns:15rem 1fr;gap:16px;align-items:baseline}
   .gaenge{columns:2;column-gap:44px}
@@ -225,7 +241,8 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 <main>
   <div class="reiter" role="tablist" aria-label="Bereiche">
     <button type="button" role="tab" id="r-liste" aria-controls="b-liste" aria-selected="true">Mitbringen</button>
-    <button type="button" role="tab" id="r-einkauf" aria-controls="b-einkauf" aria-selected="false" tabindex="-1">Einkauf Börje &amp; Josie</button>
+    <button type="button" role="tab" id="r-einkauf" aria-controls="b-einkauf" aria-selected="false" tabindex="-1">Einkauf</button>
+    <button type="button" role="tab" id="r-gaeste" aria-controls="b-gaeste" aria-selected="false" tabindex="-1">Gäste</button>
   </div>
   <div id="meldung" class="meldung" role="alert" hidden><p></p><button class="haupt" type="button">Noch mal laden</button></div>
 
@@ -237,7 +254,7 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
     </dl>
     <section class="liste" aria-labelledby="h-liste">
       <h2 id="h-liste">Wer bringt was mit?</h2>
-      <p>Tipp auf deinen Namen und trag dich ein.</p>
+      <p>Tipp auf deinen Namen und trag dich ein. Isst du vegetarisch oder vegan, kreuz das dabei an, danach kaufen wir ein.</p>
       <p id="fehlt" class="fehlt" hidden></p>
       <ul class="leute" id="leute" hidden></ul>
       <p class="laden">Liste wird geladen …</p>
@@ -255,11 +272,11 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
 
     <section class="rezept" id="rezept" aria-labelledby="h-rezept" hidden>
       <h2 id="h-rezept">Rezept</h2>
-      <p>Nach dem <a href="https://emmikochteinfach.de/chili-con-carne-rezept-schnell-und-einfach/" target="_blank" rel="noopener noreferrer">Chili con Carne von Emmi kocht einfach</a> (4,98 von 5 Sternen bei 365 Bewertungen), umgerechnet auf zwei Töpfe. Extra dabei sind Kreuzkümmel, Oregano und Zartbitterschokolade. Mit weniger Cayennepfeffer bleibt es schön mild.</p>
+      <p>Nach dem <a href="https://emmikochteinfach.de/chili-con-carne-rezept-schnell-und-einfach/" target="_blank" rel="noopener noreferrer">Chili con Carne von Emmi kocht einfach</a> (4,98 von 5 Sternen bei 365 Bewertungen), umgerechnet auf <span id="topfzahl">zwei Töpfe</span>. Extra dabei sind Kreuzkümmel, Oregano und Zartbitterschokolade. Mit weniger Cayennepfeffer bleibt es schön mild.</p>
       <div class="kochen">
         <div>
           <table>
-            <thead><tr><td></td><th scope="col">Mit Fleisch</th><th scope="col">Vegan</th></tr></thead>
+            <thead><tr><td></td><th scope="col">Mit Fleisch</th><th scope="col" class="nur-vegan">Vegan</th></tr></thead>
             <tbody id="topfmengen"></tbody>
           </table>
           <p class="klein" id="topfgroesse"></p>
@@ -270,11 +287,25 @@ h2{font-family:var(--zier);font-weight:400;font-size:clamp(1.7rem,7vw,2.1rem);li
           <li>Zwiebeln und Knoblauch im selben Topf glasig dünsten. Tomatenmark, Paprikapulver, Kreuzkümmel und Oregano eine Minute mitrösten, dann die Paprikawürfel dazugeben.</li>
           <li>Hack, passierte Tomaten, Bohnen, Mais und Cayennepfeffer hinein und aufkochen. Mit Deckel bei kleiner Hitze mindestens 25 Minuten köcheln lassen, besser 45. Ab und zu umrühren. Wird es zu dick, etwas Wasser dazugeben.</li>
           <li>Die Schokolade darin schmelzen lassen. Mit Salz und einer Prise Zucker abschmecken.</li>
-          <li><b>Kleiner Topf:</b> Genauso, nur mit veganem Hack und eigenem Kochlöffel. Das Hack nach dem Anbraten beiseitestellen und erst für die letzten 10 Minuten dazugeben, dann bleibt es bissfest.</li>
-          <li>Schmand und Tabasco separat auf den Tisch stellen. So bleibt der kleine Topf vegan, und jeder macht es sich so scharf, wie er mag.</li>
+          <li class="nur-vegan"><b>Kleiner Topf:</b> Genauso, nur mit veganem Hack und eigenem Kochlöffel. Das Hack nach dem Anbraten beiseitestellen und erst für die letzten 10 Minuten dazugeben, dann bleibt es bissfest.</li>
+          <li>Schmand und Tabasco separat auf den Tisch stellen, dann macht es sich jeder so scharf, wie er mag.<span class="nur-vegan"> Der kleine Topf bleibt so auch vegan.</span></li>
         </ol>
       </div>
       <p class="tipp"><b>Am besten am Vortag kochen,</b> aufgewärmt schmeckt es oft noch besser. Danach zügig abkühlen lassen, kalt stellen und vor dem Essen einmal richtig aufkochen.</p>
+    </section>
+  </div>
+
+  <div id="b-gaeste" role="tabpanel" aria-labelledby="r-gaeste" hidden>
+    <section class="einkauf" aria-labelledby="h-gaeste">
+      <h2 id="h-gaeste">Gästeliste</h2>
+      <p class="laden">Liste wird geladen …</p>
+      <p id="zahl"></p>
+      <ul class="leute" id="gaeste" hidden></ul>
+      <form class="neu" id="neu" hidden>
+        <label for="neuname">Name hinzufügen</label>
+        <div><input type="text" id="neuname" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="haupt" type="submit">Hinzufügen</button></div>
+        <p class="panne" role="alert"></p>
+      </form>
     </section>
   </div>
   <p class="nur-vorlesen" aria-live="polite" id="ansage"></p>
@@ -329,6 +360,7 @@ async function ruf(pfad, body) {
 
 /* ---------- Zustand ---------- */
 let d = null;            // Stand vom Server
+let offen = null;        // Name, dessen Maske gerade offen ist
 const zeilen = new Map(); // Name -> Elemente der Zeile
 const eintrag = n => d.eintraege[n] || { bringt: [], extra: '', veg: false };
 const kurz = id => { const s = SACHEN.find(x => x.id === id); return s ? s.kurz || s.name : null; };
@@ -342,19 +374,21 @@ function uebernehmen(neu) {
   zeichnen();
 }
 
-// Absagen: Wer hier steht, wird beim nächsten Laden dauerhaft von der gespeicherten Gästeliste genommen.
-// Statt der Namen stehen hier nur Prüfsummen aus Zugangscode und Name. Kommt jemand doch, den Eintrag wieder löschen.
+// Einmalig: zwei Absagen vom 27.12. aus der gespeicherten Liste nehmen (Prüfsummen aus Zugangscode und Name, keine Namen).
+// Danach merkt sich der Speicher „absagen-1“, und die Liste wird nur noch im Reiter „Gäste“ geändert.
 const ABGESAGT = ['922d8092fcf956d19da2475e', '85ef474c857d6f7f243f00e9'];
 async function pruefsumme(name) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(CODE + '|' + name));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 24);
 }
 async function ohneAbsagen(neu) {
+  if (neu.einkauf['absagen-1'] || !neu.gaeste.length) return neu;
   const gaeste = [];
   for (const n of neu.gaeste) if (!ABGESAGT.includes(await pruefsumme(n))) gaeste.push(n);
-  if (gaeste.length === neu.gaeste.length || !gaeste.length) return neu;
-  try { return await ruf('/gaeste', { namen: gaeste }); }
-  catch (e) { return { ...neu, gaeste }; }       // Speichern klappt gerade nicht: trotzdem schon richtig anzeigen
+  try {
+    if (gaeste.length < neu.gaeste.length) await ruf('/gaeste', { namen: gaeste });
+    return await ruf('/einkauf', { id: 'absagen-1', da: true });
+  } catch (e) { return { ...neu, gaeste }; }     // Speichern klappt gerade nicht: trotzdem schon richtig anzeigen
 }
 
 async function laden() {
@@ -391,12 +425,13 @@ function zeichnen() {
   lichterkette(d.gaeste.map(n => !!alsText(eintrag(n))));
 
   const alle = d.gaeste.map(eintrag);
-  const offen = SACHEN.filter(s => !alle.some(e => hat(e, s))).map(s => s.satz || s.name);
-  $('#fehlt').replaceChildren(...(offen.length
-    ? [el('b', '', 'Fehlt noch: '), offen.join(', ')]
+  const fehlt = SACHEN.filter(s => !alle.some(e => hat(e, s))).map(s => s.satz || s.name);
+  $('#fehlt').replaceChildren(...(fehlt.length
+    ? [el('b', '', 'Fehlt noch: '), fehlt.join(', ')]
     : [el('b', '', 'Von allem ist etwas dabei. '), 'Mehr Dips und Getränke gehen immer.']));
   for (const id of ['#fehlt', '#leute']) $(id).hidden = !d.gaeste.length;
   einkaufZeichnen();
+  gaesteZeichnen();
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -419,6 +454,8 @@ function lichterkette(an) {
 }
 
 function leuteAufbauen() {
+  // Tippt gerade jemand, zieht die offene Maske in die neue Liste um
+  const form = offen && zeilen.get(offen).li.querySelector('.maske'), aktiv = form && form.contains(document.activeElement) && document.activeElement;
   zeilen.clear();
   $('#leute').replaceChildren(...d.gaeste.map(n => {
     const li = el('li'), wer = el('button', 'wer');
@@ -435,10 +472,14 @@ function leuteAufbauen() {
     zeilen.set(n, { li, wer, schild, bringt, tun });
     return li;
   }));
+  if (form && zeilen.has(offen)) {
+    zeilen.get(offen).li.append(form);
+    zeilen.get(offen).wer.setAttribute('aria-expanded', 'true');
+    if (aktiv) aktiv.focus({ preventScroll: true });
+  } else offen = null;
 }
 
 /* ---------- Eintragen ---------- */
-let offen = null;        // Name, dessen Maske gerade offen ist
 function schliessen(fokus) {
   if (!offen) return;
   const z = zeilen.get(offen);
@@ -522,14 +563,14 @@ function bruch(x) {                              // 4.5 -> „4½“, auf Vierte
 }
 const loeffel = tl => tl >= 3 && Number.isInteger(tl * 4 / 3) ? bruch(tl / 3) + ' EL' : bruch(tl) + ' TL';
 
-function mengen(n, veg, vegan = 0) {             // veg = vegetarisch und vegan zusammen
-  const v = Math.min(n, Math.max(2, veg));       // mindestens zwei Leute ohne Fleisch einplanen
+function mengen(n, vegetarisch, vegan) {         // die Zahlen kommen allein aus den Häkchen
+  const v = vegetarisch + vegan;
   const rezepte = leute => auf(leute * 2 / 3) / 2;   // Zahl der Grundrezepte, auf halbe aufgerundet
-  const G = rezepte(n - v), K = rezepte(v + 1);  // großer Topf; kleiner Topf mit einer Portion extra zum Probieren
+  const G = rezepte(n - v), K = rezepte(v);      // großer Topf mit Fleisch, kleiner Topf vegan
   const S = G + K, tomaten = x => auf(x * 1.6);  // Tomaten in Packungen zu 500 g
   const beide = f => [f(G), f(K)];
   return {
-    n, v, G, K,
+    G, K,
     zettel: [
       ['zwiebeln', auf(S), 'Zwiebeln'],
       ['knoblauch', pl(auf(S / 10), 'Knolle', 'Knollen'), 'Knoblauch'],
@@ -546,9 +587,9 @@ function mengen(n, veg, vegan = 0) {             // veg = vegetarisch und vegan 
       ['oel', '', 'Olivenöl'],
       ['tabasco', '', 'Tabasco', 'für alle, die es schärfer mögen'],
       ['bier', '1 Kiste', 'Bier']
-    ],
+    ].filter(([id]) => !(id === 'hack' && !G || id === 'veghack' && !K || id === 'schmand' && n === vegan)),
     toepfe: [
-      ['Hack / veganes Hack', `${komma(G * .5, 2)} kg`, `${komma(K * 400)} g`],
+      [K ? 'Hack / veganes Hack' : 'Hackfleisch', `${komma(G * .5, 2)} kg`, `${komma(K * 400)} g`],
       ['Zwiebeln', ...beide(bruch)],
       ['Knoblauchzehen', ...beide(x => auf(x))],
       ['Rote Paprika', ...beide(x => bruch(auf(x * 3) / 2))],
@@ -571,10 +612,16 @@ const GAENGE = [
   ['Dosen und Vorrat', ['passierte', 'bohnen', 'mais', 'mark', 'schokolade', 'gewuerze', 'oel', 'tabasco']],
   ['Getränke', ['bier']]
 ];
+function esser() {
+  const zaehl = art => d.gaeste.filter(n => isst(eintrag(n)) === art).length;
+  const vegetarisch = zaehl('vegetarisch'), vegan = zaehl('vegan');
+  return { n: d.gaeste.length, vegetarisch, vegan, davon: aufzaehlen([vegetarisch && vegetarisch + ' vegetarisch', vegan && vegan + ' vegan'].filter(Boolean)) };
+}
+
 function einkaufZeichnen() {
   if (!d.gaeste.length) return;
-  const m = mengen(d.gaeste.length, d.gaeste.filter(n => eintrag(n).veg).length, d.gaeste.filter(n => isst(eintrag(n)) === 'vegan').length);
-  $('#fuer').textContent = `Fürs Chili, gerechnet für ${m.n} Personen, davon ${m.v} vegetarisch oder vegan.`;
+  const { n, vegetarisch, vegan, davon } = esser(), m = mengen(n, vegetarisch, vegan);
+  $('#fuer').textContent = `Fürs Chili, das besorgen Börje und Josie. Gerechnet für ${n} Personen${davon ? ', davon ' + davon : ''}.${davon ? '' : ' Vegetarisch oder vegan hat bisher niemand angekreuzt, deshalb gibt es nur einen Topf.'}`;
   const zettel = $('#zettel');
   if (!zettel.childElementCount) {
     zettel.append(...GAENGE.map(([titel, ids]) => {
@@ -591,18 +638,22 @@ function einkaufZeichnen() {
       return gang;
     }));
   }
+  for (const li of zettel.querySelectorAll('li')) li.hidden = true;
   for (const [id, menge, was, dazu] of m.zettel) {
     const c = $('#e-' + id);
+    c.closest('li').hidden = false;
     if (!c.dataset.laeuft) c.checked = !!d.einkauf[id];
     c.nextSibling.replaceChildren(...(menge ? [el('b', '', String(menge)), ' '] : []), was, ...(dazu ? [el('small', '', dazu)] : []));
   }
   $('#topfmengen').replaceChildren(...m.toepfe.map(([was, gross, klein]) => {
     const tr = el('tr'), th = el('th', '', was);
     th.scope = 'row';
-    tr.append(th, el('td', '', String(gross)), el('td', '', String(klein)));
+    tr.append(th, el('td', '', String(gross)), ...(m.K ? [el('td', '', String(klein))] : []));
     return tr;
   }));
-  $('#topfgroesse').textContent = `Ergibt etwa ${komma(m.G * 2)} Liter mit Fleisch und ${komma(m.K * 2)} Liter vegan. Der große Topf sollte mindestens ${komma(auf(m.G * 2) + 2)} Liter fassen.`;
+  for (const x of document.querySelectorAll('.nur-vegan')) x.hidden = !m.K;
+  $('#topfzahl').textContent = m.K ? 'zwei Töpfe' : 'die Gästezahl';
+  $('#topfgroesse').textContent = `Ergibt etwa ${komma(m.G * 2)} Liter${m.K ? ` mit Fleisch und ${komma(m.K * 2)} Liter vegan` : ''}. Der große Topf sollte mindestens ${komma(auf(m.G * 2) + 2)} Liter fassen.`;
   $('#portionen').textContent = m.G > 1 ? `in ${auf(m.G)} Portionen` : '';
   $('#rezept').hidden = $('#zum-rezept').hidden = false;
 }
@@ -619,6 +670,80 @@ async function gekauft(id, c) {
     hinweis('Das Häkchen wurde nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.');
   }
 }
+
+/* ---------- Gästeliste ---------- */
+let raus = null;         // Name, bei dem gerade nachgefragt wird
+function gaesteZeichnen() {
+  const { n, davon } = esser();
+  $('#zahl').textContent = `${n} Personen${davon ? ', davon ' + davon : ''}. Börje und Josie nehmen hier Leute raus oder ergänzen sie, die Einkaufsmengen rechnen mit.`;
+  $('#gaeste').hidden = $('#neu').hidden = !n;
+  if (!d.gaeste.includes(raus)) raus = null;
+  const bild = JSON.stringify([d.gaeste.map(x => [x, isst(eintrag(x)), x === raus && alsText(eintrag(x))]), raus]);
+  if ($('#gaeste').dataset.bild === bild) return;   // nichts geändert: Fokus und Knöpfe in Ruhe lassen
+  $('#gaeste').dataset.bild = bild;
+  $('#gaeste').replaceChildren(...d.gaeste.map(name => {
+    const li = el('li');
+    if (name === raus) {
+      const t = alsText(eintrag(name)), frage = el('div', 'frage'), leiste = el('div', 'knoepfe'), ja = el('button', 'haupt rot', 'Ja, rausnehmen'), nein = el('button', 'neben', 'Abbrechen');
+      ja.type = nein.type = 'button';
+      ja.onclick = () => rausnehmen(name, ja);
+      nein.onclick = () => nachfragen(null, name);
+      leiste.append(ja, nein);
+      frage.append(el('p', '', `${name} rausnehmen?${t ? ` Der Eintrag „${t}“ wird mit gelöscht.` : ''}`), leiste);
+      li.append(frage);
+    } else {
+      const zeile = el('div', 'gast'), kopf = el('span', 'kopf'), weg = el('button', 'weg', 'Rausnehmen');
+      weg.type = 'button';
+      weg.setAttribute('aria-label', `${name} rausnehmen`);
+      weg.onclick = () => nachfragen(name, name);
+      kopf.append(el('span', 'name', name));
+      if (isst(eintrag(name))) kopf.append(el('span', 'schild', isst(eintrag(name))));
+      zeile.append(kopf, weg);
+      li.append(zeile);
+    }
+    return li;
+  }));
+}
+function nachfragen(name, fokus) {
+  raus = name;
+  gaesteZeichnen();
+  $('#gaeste').children[d.gaeste.indexOf(fokus)]?.querySelector('button').focus({ preventScroll: true });
+}
+// Immer vom frischen Stand ausgehen, damit parallele Änderungen nicht verloren gehen; fn gibt die neue Liste zurück oder null
+async function gaesteAendern(fn) {
+  const jetzt = await ruf('/liste'), namen = fn(jetzt.gaeste);
+  uebernehmen(namen ? await ruf('/gaeste', { namen }) : jetzt);
+  return !!namen;
+}
+async function rausnehmen(name, knopf) {
+  knopf.disabled = true;
+  try {
+    await gaesteAendern(g => g.includes(name) ? g.filter(x => x !== name) : null);
+    $('#ansage').textContent = `${name} ist raus.`;
+  } catch (e) {
+    knopf.disabled = false;
+    hinweis(d.gaeste.length < 2 ? 'Die letzte Person kann nicht raus.' : 'Nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.');
+  }
+}
+$('#neu').onsubmit = async ev => {
+  ev.preventDefault();
+  const feld = $('#neuname'), knopf = $('#neu button'), panne = $('#neu .panne'), name = feld.value.replace(/\s+/g, ' ').trim();
+  if (knopf.disabled) return;
+  panne.textContent = '';
+  if (!name) { panne.textContent = 'Trag erst einen Namen ein.'; return feld.focus(); }
+  knopf.disabled = true;
+  const klein = x => x.toLocaleLowerCase('de');
+  try {
+    if (await gaesteAendern(g => g.some(x => klein(x) === klein(name)) ? null : [...g, name])) {
+      feld.value = '';
+      $('#ansage').textContent = `${name} ist dabei.`;
+    } else panne.textContent = `${name} steht schon auf der Liste.`;
+  } catch (e) {
+    panne.textContent = 'Nicht gespeichert. Prüf kurz deine Verbindung und versuch es noch mal.';
+  }
+  knopf.disabled = false;
+  feld.focus();
+};
 
 let hinweisUhr;
 function hinweis(text) {
@@ -645,11 +770,11 @@ reiter.forEach((x, i) => {
   x.onclick = () => zeigen(x.id);
   x.onkeydown = ev => {
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-    const y = reiter[(i + 1) % reiter.length];
+    const y = reiter[(i + (ev.key === 'ArrowRight' ? 1 : reiter.length - 1)) % reiter.length];
     zeigen(y.id); y.focus();
   };
 });
-try { if (sessionStorage.getItem('silvester-reiter') === 'r-einkauf') zeigen('r-einkauf'); } catch (e) {}
+try { const zuletzt = sessionStorage.getItem('silvester-reiter'); if (reiter.some(x => x.id === zuletzt)) zeigen(zuletzt); } catch (e) {}
 
 const sanft = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 $('#zum-rezept').onclick = () => $('#rezept').scrollIntoView({ behavior: sanft() });

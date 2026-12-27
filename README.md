@@ -1,6 +1,6 @@
 # Silvester im Kleingarten
 
-Kleine Seite, auf der Gäste ohne Login eintragen, was sie mitbringen und ob sie vegetarisch essen. Dazu die Einkaufsliste fürs Chili, die sich nach Personenzahl und Häkchen richtet.
+Kleine Seite, auf der Gäste ohne Login eintragen, was sie mitbringen und ob sie vegetarisch essen. Dazu Einkaufsliste und Rezept fürs Chili, die sich nach Personenzahl und Häkchen richten, und ein Reiter zum Pflegen der Gästeliste.
 
 - Seite: `index.html` (GitHub Pages)
 - Speicher: Cloudflare Worker `silvester` mit einem Durable Object (`relay/worker.js`)
